@@ -23,7 +23,7 @@ NONE=["St. Patrick's Cathedral Mass", "Juliana's Pizza", 'Staten Island Ferry (f
 CH={'confirmed':('chip ok','Confirmed'),'available':('chip ok','Table seen Oct 16'),'check':('chip warn','Needs a check'),'unconfirmed':('chip warn','Release time unconfirmed'),'onsale':('chip ok','On sale')}
 def item(t):
     ph,when,i,title,target,action,link,ll,st,note=t
-    cls,lab=CH[st]; key=i
+    cls,lab=CH[st]; key='b10' if i=='13a-nyc-ferry-st-george' else i
     price=g(i,'price'); canc=g(i,'cancellation')
     extra=''.join(f'<p><strong>{k}:</strong> {E(v)}</p>' for k,v in [('Price',price),('Cancellation',canc)] if v and ph=='now' or (v and k=='Price' and ph=='later' and i not in ('2-bond-45-nye','11-losers-roll','13a-nyc-ferry-st-george')))
     srcs=' · '.join(f'<a href="{E(u)}" target="_blank" rel="noopener">source {j+1}</a>' for j,u in enumerate(B.get(i,{}).get('sources',[])[:4]))
