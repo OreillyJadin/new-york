@@ -6,23 +6,23 @@ COL=['#1d3a8a','#d6336c','#2f7d4f','#c2410c','#57534e']
 DATES=['2026-12-31','2027-01-01','2027-01-02','2027-01-03','2027-01-04']
 META=[
  dict(eyebrow="New Year's Eve",long='Thursday, December 31',hotel='Hilton Garden Inn Times Square South',art='nye',
-      lead="Land, drop bags, then the holiday classics: Macy's windows, a booked 1:30 lunch at Stella 34 with Empire State views, the tree, Jellycat Diner, the LEGO Store, Coach (optional), Abercrombie & Fitch, Trump Tower, Fifth Ave windows and Central Park at sunset. Then dress up for Bond 45 and a midnight birthday toast.",
+      lead="Land around 11am, go to the hotel, then see Macy's windows and the Rockefeller tree around lunch at Stella 34. Shop Fifth Avenue and visit Central Park before changing for Bond 45.",
       wear='Warm coat and walking shoes by day. Festive cocktail wear for Bond 45, plus a coat you can check.',
       sticker='Midnight toast'),
  dict(eyebrow='Your birthday',long='Friday, January 1',hotel='Hilton Garden Inn Times Square South',art='bday',
-      lead='Bagels, two ferries past the Statue of Liberty, the Charging Bull, a Wall Street walk, a free afternoon in Chinatown, Little Italy and SoHo, then a 5:00 birthday dinner at Del Frisco\'s and the Rockettes. Early bedtime.',
+      lead="Grab breakfast, take both ferries past the Statue of Liberty, then explore Chinatown and shop in SoHo. Go straight to Del Frisco's, followed by the Rockettes.",
       wear='Warm layers and a hat for the ferry decks, which get windy. Dressy casual for the Rockettes.',
       sticker='Happy birthday!'),
  dict(eyebrow='The big day out',long='Saturday, January 2',hotel='Hilton Garden Inn Times Square South',art='mid',
-      lead='Morning skating at Rockefeller, a guided tour of the 9/11 Museum, a 1:30 lunch at Golden HOF across from Rockefeller Center, an optional AUTOPHOTO stop, Summit at sunset, then Carnegie Diner and the Sinatra show at the Carnegie Club.',
+      lead="Skate at Rockefeller, visit the 9/11 Museum, then have lunch at GOF. See sunset at Summit and stop in Grand Central, then grab dinner to go and head out for drinks.",
       wear="Pants or tights for Summit's mirrored floors (no short skirts, no stilettos). Business casual for the Carnegie Club (check its dress code).",
-      sticker='Skate · Summit · Sinatra'),
+      sticker='Skate · Sunset · Drinks'),
  dict(eyebrow='Brooklyn',long='Sunday, January 3',hotel='Hampton Inn Brooklyn Downtown',art='bk',
-      lead="Early Mass at St. Patrick's, coffee across the street, then Brooklyn: donuts, the Promenade, the Brooklyn Bridge walk, Juliana's pizza, a Brooklyn Bridge Park stroll, DUMBO and Pebble Beach at sunset, time at the hotel, and Moroccan dinner at Café Mogador in Williamsburg at 7:45.",
-      wear="Comfortable shoes for the bridge. Café Mogador is casual.",
-      sticker='Bridge at sunset'),
+      lead="Start with Mass and Ralph's Coffee, then walk the Brooklyn Bridge and take the ferry to DUMBO for pizza, Brooklyn Bridge Park and Pebble Beach.",
+      wear='Comfortable shoes for the bridge.',
+      sticker='Brooklyn day'),
  dict(eyebrow='Heading home',long='Monday, January 4',hotel='Home',art='fly',
-      lead='A scheduled Uber from the Brooklyn hotel to LaGuardia for the 10:30am flight.',
+      lead='Get Magnolia Bakery at the airport before the 10:30am flight.',
       wear='Travel comfy.',sticker='See you soon, NYC'),
 ]
 TB={}
@@ -30,11 +30,11 @@ for r in T: TB.setdefault(r[2],{})[r[0]]=r
 def bk(i,prefer='now'):
     v=TB[i]; return v.get(prefer) or v.get('later') or v.get('now')
 TD={
- 0:[('x','Stella 34, 1:30pm','Booked'),('x','Bond 45 NYE, 6:30pm','Booked'),('b','x-jellycat'),('b','12a-uber-lga-arrival'),('d',"Screenshot the Bond 45 confirmation email"),('d',"Pack the NYE outfit in your carry-on in case bags are late"),('d',"Ask the front desk to hold your bags at noon")],
- 1:[('x',"Del Frisco's, 5:00pm",'Booked'),('x','Rockettes, 7:00pm','Booked'),('b','13a-nyc-ferry-st-george'),('d',"Check Jan 1 hours for Utopia, Wah Fung, Mei Lai Wah and Mure & Grand"),('d','Buy NYC Ferry tickets in the app ($4.50 each)'),('d','Rockettes tickets ready on your phone')],
- 2:[('x','Carnegie Diner, 6:15pm','Booked'),('b','10-rockefeller-rink'),('b','9-911-museum'),('b','7-golden-hof','later'),('b','8-summit'),('b','x-carnegie-club'),('d','Rink, museum and Summit tickets ready on your phone'),('d','Pants or tights for Summit'),('d','Check the Carnegie Club showtime the day before')],
- 3:[('b','1-cafe-mogador','later'),('d',"Check the Epiphany Sunday Mass times that week"),('d','Pack your bags before Mass'),('d','Book the 10:00 Uber to Brooklyn in the app'),('d','Confirm the DUMBO stop in the NYC Ferry app')],
- 4:[('b','12b-uber-brooklyn-departure'),('d','Pack the night before'),('d','Check the flight status at 7am')],
+ 0:[('x','Stella 34, 1:30pm','Booked')],
+ 1:[('x',"Del Frisco's, 5:00pm",'Booked'),('x','Rockettes, 7:00pm','Booked'),('b','13a-nyc-ferry-st-george'),('d','Rockettes tickets ready on your phone')],
+ 2:[('x','Rockefeller Rink, 9:00am','Booked'),('x','9/11 Memorial & Museum, 11:00am','Booked'),('x','GOF 🥞🥞, 1:30pm','Reservation'),('x','SUMMIT One Vanderbilt, 4:00pm','Booked'),('d','Rink, museum and Summit tickets ready on your phone')],
+ 3:[('d',"Check the 8am Mass and DUMBO ferry schedules")],
+ 4:[('d','Check the flight status')],
 }
 MTA={'A':'#0039A6','C':'#0039A6','E':'#0039A6','B':'#FF6319','D':'#FF6319','F':'#FF6319','M':'#FF6319','N':'#FCCC0A','Q':'#FCCC0A','R':'#FCCC0A','W':'#FCCC0A','1':'#EE352E','2':'#EE352E','3':'#EE352E','4':'#00933C','5':'#00933C','6':'#00933C','7':'#B933AD','G':'#6CBE45','L':'#A7A9AC'}
 def bullets(txt):
@@ -48,6 +48,9 @@ def mins(x):
 for d in data:
     prev=-1
     for s in d['stops']:
+        if not s['time']:
+            s['min']=''
+            continue
         m=mins(s['time'])
         if m<prev: m+=1440
         s['min']=m; prev=m
@@ -71,7 +74,7 @@ def mapsvg(di,d,cap,nums):
         for k,vis in places.items():
             x,y=P[vis[0]['n']]; ns=[v['n'] for v in vis]
             name=SHORT.get(vis[0]['label'],vis[0]['label']); tm=short_t(vis[0]['time'])+(f' +{len(vis)-1}' if len(vis)>1 else '')
-            pins.append(f'<g class="dpin" tabindex="0" role="button" aria-label="Stop {",".join(map(str,ns))}: {E(vis[0]["label"])} at {E(tm)}" data-n="{ns[0]}"><circle cx="{x:.2f}" cy="{y:.2f}" r="{r:.2f}" fill="{col}" class="pinc"/><text x="{x:.2f}" y="{y+r*0.38:.2f}" font-size="{r*1.05:.2f}" class="pinn">{ns[0] if len(ns)==1 else ns[0]}</text></g>')
+            pins.append(f'<g class="dpin" tabindex="0" role="button" aria-label="Stop {",".join(map(str,ns))}: {E(vis[0]["label"])}{E(" at "+tm) if vis[0]["time"] else ""}" data-n="{ns[0]}"><circle cx="{x:.2f}" cy="{y:.2f}" r="{r:.2f}" fill="{col}" class="pinc"/><text x="{x:.2f}" y="{y+r*0.38:.2f}" font-size="{r*1.05:.2f}" class="pinn">{ns[0] if len(ns)==1 else ns[0]}</text></g>')
             lw=(len(name)+len(tm)+1)*fs*0.63; best=None
             for dx,dy,anc in [(r*1.5,fs*0.35,'start'),(-r*1.5,fs*0.35,'end'),(0,-r*1.6,'middle'),(0,r*1.6+fs*0.75,'middle'),(r*1.4,-fs*0.7,'start'),(-r*1.4,-fs*0.7,'end'),(r*1.4,fs*1.35,'start'),(-r*1.4,fs*1.35,'end'),(r*1.4,-fs*1.9,'start'),(-r*1.4,-fs*1.9,'end'),(r*1.4,fs*2.4,'start'),(-r*1.4,fs*2.4,'end'),(0,-r*1.6-fs*1.1,'middle'),(0,r*1.6+fs*1.85,'middle')]:
                 lx=x+dx-(lw if anc=='end' else lw/2 if anc=='middle' else 0); ly=y+dy-fs*0.85; box=(lx,ly,lx+lw,ly+fs*1.05)
@@ -94,7 +97,7 @@ def mapsvg(di,d,cap,nums):
         for k,vis in places.items():
             x,y=P[vis[0]['n']]; ns=[v['n'] for v in vis]
             name=SHORT.get(vis[0]['label'],vis[0]['label']); tm=short_t(vis[0]['time'])+(f' +{len(vis)-1}' if len(vis)>1 else '')
-            pins.append(f'<g class="dpin" tabindex="0" role="button" aria-label="Stop {",".join(map(str,ns))}: {E(vis[0]["label"])} at {E(tm)}" data-n="{ns[0]}"><circle cx="{x:.2f}" cy="{y:.2f}" r="{r:.2f}" fill="{col}" class="pinc"/><text x="{x:.2f}" y="{y+r*0.38:.2f}" font-size="{r*1.05:.2f}" class="pinn">{ns[0]}</text></g>')
+            pins.append(f'<g class="dpin" tabindex="0" role="button" aria-label="Stop {",".join(map(str,ns))}: {E(vis[0]["label"])}{E(" at "+tm) if vis[0]["time"] else ""}" data-n="{ns[0]}"><circle cx="{x:.2f}" cy="{y:.2f}" r="{r:.2f}" fill="{col}" class="pinc"/><text x="{x:.2f}" y="{y+r*0.38:.2f}" font-size="{r*1.05:.2f}" class="pinn">{ns[0]}</text></g>')
             items.append((x,y,name,tm))
         mx=sorted(i[0] for i in items)[len(items)//2]
         L=[i for i in items if i[0]<mx]; R=[i for i in items if i[0]>=mx]
@@ -164,7 +167,7 @@ for r in T:
     key=f'b:{r[2]}:{r[0]}'
     rows.append(f'<li><label><input type="checkbox" data-k="{E(key)}"><span><span class="whenbig">{E("Now" if r[0]=="now" else r[1])}</span><strong>{E(r[3])}</strong> · <span class="for">{E(r[4])}</span><br><small>{E(r[5])}</small> <a href="{E(r[6])}" target="_blank" rel="noopener">{E(r[7])}</a></span></label></li>')
 bookpanel=f'''<section class="dpanel bookp" role="tabpanel" id="p0" aria-labelledby="t0" style="--c:#b45309" hidden>
-<div class="post"><div class="stamp">Booking list</div><h2 class="dtitle">Everything to book</h2><p class="lead">In the order each one opens. Ticks save on this phone and match the ticks on each day's page. Already booked: Stella 34, Bond 45, Del Frisco's, the Rockettes, Carnegie Diner and both hotels.</p><p><a class="calbtn" href="booking-alarms.ics">Add booking alarms to my calendar</a></p><p class="lead">Tap it, then tap "Add All". You get alarms 40 and 10 minutes before each booking opens. Delete any older "NYC trip" alarms first so you don't get doubles.</p></div>
+<div class="post"><div class="stamp">Booking list</div><h2 class="dtitle">Bookings and reminders</h2><p class="lead">The schedule check also appears on that day's page. <a href="bookings.html">See all booked stops and hotel dates.</a></p><p><a class="calbtn" href="booking-alarms.ics">Add trip reminders to my calendar</a></p><p class="lead">Delete older "NYC trip" alarms before importing to remove outdated booking reminders.</p></div>
 <ol class="todo bigtodo">{"".join(rows)}</ol></section>'''
 tabs=['<button type="button" role="tab" id="t0" aria-controls="p0" aria-selected="false" tabindex="-1" style="--c:#b45309"><span class="tday">To do</span><span class="tdate">Book</span></button>']
 panels=[bookpanel]
@@ -179,7 +182,9 @@ for di,(d,m) in enumerate(zip(data,META)):
             how=f'<div class="how"><span class="howt">{bullets(go or s["how"])}</span> <a href="{E(s["apple"])}" target="_blank" rel="noopener">Apple Maps</a> · <a href="{E(s["google"])}" target="_blank" rel="noopener">Google</a></div>'
         tip=''.join(f'<li>{E(x)}</li>' for x in tips)
         note=s['note'] if s['note'] and not any(s['note'].split('.')[0] in x for x in tips) else s['note']
-        items.append(f'<li class="stop" data-n="{s["n"]}" data-min="{s["min"]}" data-name="{E(s["label"])}" data-time="{E(s["time"])}" data-how="{E(go or s.get("how",""))}" data-g="{E(s.get("google",""))}">{how}<div class="row"><span class="num">{s["n"]}</span><div class="body"><div class="time">{E(s["time"])}</div><div class="name">{E(s["label"])}</div>{f"<div class=note>{E(note)}</div>" if note else ""}{f"<ul class=tips>{tip}</ul>" if tip else ""}<div class="addr">{E(s["addr"])}</div></div><button type="button" class="done" aria-pressed="false" data-k="s:{di}:{s["n"]}" aria-label="Mark {E(s["label"])} done">✓</button></div></li>')
+        when=f'<div class="time">{E(s["time"])}</div>' if s['time'] else ''
+        addr=f'<div class="addr">{E(s["addr"])}</div>' if s['addr'] else ''
+        items.append(f'<li class="stop" data-n="{s["n"]}" data-min="{s["min"]}" data-name="{E(s["label"])}" data-time="{E(s["time"])}" data-how="{E(go or s.get("how",""))}" data-g="{E(s.get("google",""))}">{how}<div class="row"><span class="num">{s["n"]}</span><div class="body">{when}<div class="name">{E(s["label"])}</div>{f"<div class=note>{E(note)}</div>" if note else ""}{f"<ul class=tips>{tip}</ul>" if tip else ""}{addr}</div><button type="button" class="done" aria-pressed="false" data-k="stop:{di}:{E(s["label"])}" aria-label="Mark {E(s["label"])} done">✓</button></div></li>')
     maps=''.join(mapsvg(di,d,cap,set(ns)) for cap,ns in SPLIT[di])
     nav=(f'<button type="button" class="pn" data-go="{pid-1}">← {"Book" if pid==1 else data[di-1]["name"]}</button>')+(f'<button type="button" class="pn" data-go="{pid+1}">{data[di+1]["name"]} →</button>' if di<len(data)-1 else '<span></span>')
     panels.append(f'''<section class="dpanel" role="tabpanel" id="p{pid}" aria-labelledby="t{pid}" style="--c:{col}" data-date="{DATES[di]}" hidden>
