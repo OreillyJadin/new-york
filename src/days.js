@@ -23,7 +23,7 @@ function live(){var n=nyNow(),tm=document.getElementById('tripmode');days.forEac
  if(!n)return -1;var di=-1,m=n.m;days.forEach(function(p,i){if(p.dataset.date===n.d)di=i;});
  if(di>0&&m<240){di-=1;m+=1440;}
  if(di<0){tm.textContent=n.d<'2026-12-31'?'Trip mode turns on Dec 31: this page will open on that day and show what\u2019s next.':'';return -1;}
- tm.textContent='';var p=days[di],stops=[].slice.call(p.querySelectorAll('.stop')),now=null,next=null;
+ tm.textContent='';var p=days[di],stops=[].slice.call(p.querySelectorAll('.stop[data-min]:not([data-min=""])')),now=null,next=null;
  stops.forEach(function(li){if(+li.dataset.min<=m)now=li;});
  for(var i=0;i<stops.length;i++){var li=stops[i];if(+li.dataset.min>m&&!st[li.querySelector('.done').dataset.k]){next=li;break;}}
  var box=p.querySelector('.live'),h='<div class="lrow">';
