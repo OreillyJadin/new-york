@@ -104,7 +104,7 @@ for di,stops in enumerate(D):
     # unique places
     places={}
     for s in seq: places.setdefault(s['key'],[]).append(s)
-    core=[(s['lat'],s['lon']) for s in seq if not (s['lat']>40.77 and s['lon']>-73.9) and s['lat']>40.65] or [(s['lat'],s['lon']) for s in seq]
+    core=[(s['lat'],s['lon']) for s in seq if not (s['lat']>40.77 and s['lon']>-73.9)] or [(s['lat'],s['lon']) for s in seq]
     xs=[xy(*c)[0] for c in core]; ys=[xy(*c)[1] for c in core]
     vx,vy=min(xs)-pad,min(ys)-pad; vw,vh=max(xs)-min(xs)+2*pad,max(ys)-min(ys)+2*pad
     side=max(vw,vh*1.2,300); vx-=(side-vw)/2; vh2=side/1.2; vy-=(vh2-vh)/2
