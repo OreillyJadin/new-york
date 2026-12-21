@@ -1368,6 +1368,7 @@ show('0');
 #tripmap{touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}
 .zoomctl{position:absolute;top:8px;right:8px;display:flex;flex-direction:column;gap:4px;z-index:1}
 .zoomctl button{width:36px;height:36px;border-radius:8px;border:1px solid #94a3b8;background:#fff;color:#0f172a;font-size:18px;line-height:1;cursor:pointer}
+@media (max-width:500px){.zoomctl{position:static;flex-direction:row;justify-content:flex-end;padding:8px}}
 #tripmap{width:100%;height:auto;aspect-ratio:6/5;display:block}
 .pin:focus{outline:none} .pin:focus circle,.pin.sel circle{stroke:#0f172a;stroke-width:3}
 .tiles{filter:saturate(.75)} .tiles image{pointer-events:none} .has-tiles .nb,.has-tiles .big{display:none} .mapattr{font-size:10px;opacity:.6;padding:2px 8px 4px;text-align:right}
