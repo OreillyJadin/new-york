@@ -83,7 +83,7 @@ FERRY={('NYC Ferry to St. George 🗽','St. George Ferry Terminal'):'NYC Ferry, 
 def links(ca,cb,walk):
     am='w' if walk else 'r'; gm='walking' if walk else 'transit'
     return (f'https://maps.apple.com/?saddr={ca[0]},{ca[1]}&daddr={cb[0]},{cb[1]}&dirflg={am}',f'https://www.google.com/maps/dir/?api=1&origin={ca[0]},{ca[1]}&destination={cb[0]},{cb[1]}&travelmode={gm}')
-data=[];VB=[];svg_days=[];sections=[]
+data=[];VB=[];svg_days=[];sections=[];pad=45
 for di,stops in enumerate(D):
     col=COL[di]; stops_data=[]
     for i,(k,t,lbl,note) in enumerate(stops):
@@ -106,7 +106,7 @@ for di,stops in enumerate(D):
     for s in seq: places.setdefault(s['key'],[]).append(s)
     core=[(s['lat'],s['lon']) for s in seq if not (s['lat']>40.77 and s['lon']>-73.9) and s['lat']>40.65] or [(s['lat'],s['lon']) for s in seq]
     xs=[xy(*c)[0] for c in core]; ys=[xy(*c)[1] for c in core]
-    pad=45; vx,vy=min(xs)-pad,min(ys)-pad; vw,vh=max(xs)-min(xs)+2*pad,max(ys)-min(ys)+2*pad
+    vx,vy=min(xs)-pad,min(ys)-pad; vw,vh=max(xs)-min(xs)+2*pad,max(ys)-min(ys)+2*pad
     side=max(vw,vh*1.2,300); vx-=(side-vw)/2; vh2=side/1.2; vy-=(vh2-vh)/2
     VB.append('%.0f %.0f %.0f %.0f'%(vx,vy,side,vh2))
     line=' '.join('%.1f,%.1f'%xy(s['lat'],s['lon']) for s in seq)
@@ -122,8 +122,8 @@ for di,stops in enumerate(D):
     sections.append(f'''<section class="a-section" id="day-{di}"><h2 class="a-section__title"><span style="display:inline-block;width:12px;height:12px;border-radius:50%;background:{col};margin-right:8px"></span>{NAMES[di]} · {TITLES[di]}</h2>
 <p class="a-section__note"><a href="{full}" target="_blank" rel="noopener">Open the mapped stops as one route in Google Maps</a></p>
 <div class="a-table-scroll"><table class="a-table"><caption class="a-visually-hidden">{NAMES[di]} legs</caption><thead><tr><th scope="col" data-numeric>Leg</th><th scope="col">From → to</th><th scope="col">Arrive</th><th scope="col">How</th><th scope="col">Live directions</th></tr></thead><tbody>{rows}</tbody></table></div></section>''')
-ax=[list(map(float,v.split())) for v in VB[:4]]
-x0=min(b[0] for b in ax);y0=min(b[1] for b in ax);x1=max(b[0]+b[2] for b in ax);y1=max(b[1]+b[3] for b in ax)
+xs,ys=zip(*(xy(s['lat'],s['lon']) for day in data for s in day['stops'] if s['key'] is not None))
+x0=min(xs)-pad;y0=min(ys)-pad;x1=max(xs)+pad;y1=max(ys)+pad
 side=max(x1-x0,(y1-y0)*1.2);x0-=(side-(x1-x0))/2;hh=side/1.2;y0-=(hh-(y1-y0))/2
 ALLVB='%.0f %.0f %.0f %.0f'%(x0,y0,side,hh)
 PARK='<polygon points="%s" fill="#bbf7d0" stroke="#86efac" vector-effect="non-scaling-stroke"/>'%' '.join('%.1f,%.1f'%xy(a,b) for a,b in [(40.7681,-73.9819),(40.7642,-73.9730),(40.7968,-73.9493),(40.8006,-73.9582)])
