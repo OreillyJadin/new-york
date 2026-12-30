@@ -62,7 +62,7 @@ D=[
  [
   (BROOKLYN, '7:15am', 'Leave Hampton Inn Brooklyn Downtown', 'For 3 suitcases and 2 backpacks, reserve UberXL the night before (Uber Reserve) or request it 10–15 min before leaving. Alternatively, ask the front desk the night before to arrange an SUV/minivan taxi or car service, or check Curb for a suitable advance booking. Yellow cabs are less plentiful here than in Midtown, so don’t rely on a street hail. Skip the subway and Uber Shuttle: the LGA shuttle pickups are in Manhattan, not Downtown Brooklyn.'),
   (LGA_B, '', 'Southwest bag drop at Terminal B', 'Aim to reach Terminal B by about 8:00am, with extra time for traffic, dropping one checked bag and clearing security.'),
-  (LGA_B, '10:30am', 'Flight home', 'Southwest · Terminal B.'),
+  (LGA_B, '10:30am', 'Flight home', 'Southwest · Terminal B. After security, grab a bagel at Zaro’s Family Bakery or a hot breakfast at Junior’s (both in the Level 4 Food Hall). Near Gate 47, get coffee and a pastry at Irving Farm Coffee Roasters or sit down for breakfast at Il Viaggio if time allows. Check your gate and boarding time first.'),
  ],
 ]
 LAT0,LAT1,LON0,LON1=40.625,40.782,-74.085,-73.862
