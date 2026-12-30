@@ -9,9 +9,10 @@ H={
  (1, 8):('D/F from Broadway–Lafayette St uptown to 47–50 Sts–Rockefeller Ctr, then walk ~4 min. Or take an Uber.', []),
  (2, 2):(None, ['Check in at 8:40am for the 9:00am session.']),
  (2, 3):('E from 5 Av/53 St downtown to World Trade Center, then walk ~3 min. Or take an Uber.', []),
- (2, 7):('7 from Grand Central–42 St toward Hudson Yards to 34 St–Hudson Yards, then walk ~8 min. Or take a taxi or Uber.', []),
- (2, 9):('From the hotel: walk ~18 min, or take C/E from 34 St–Penn Station uptown to 50 St, then walk ~4 min.', []),
- (2, 11):('Late night: a taxi or Uber (~10 min) is easiest. Or take E from 7 Av downtown to 34 St–Penn Station, then walk ~5 min.', []),
+ (2, 7):('Same place (Lower Level Dining Concourse)', []),
+ (2, 8):('7 from Grand Central–42 St toward Hudson Yards to 34 St–Hudson Yards, then walk ~8 min. Or take a taxi or Uber.', []),
+ (2, 10):('From the hotel: walk ~18 min, or take C/E from 34 St–Penn Station uptown to 50 St, then walk ~4 min.', []),
+ (2, 12):('Late night: a taxi or Uber (~10 min) is easiest. Or take E from 7 Av downtown to 34 St–Penn Station, then walk ~5 min.', []),
  (3, 2):('E from 34 St–Penn Station uptown to 5 Av/53 St, then walk ~3 min. Or take a taxi or Uber (~10–15 min).',
           ['Aim to arrive before the 8:00am Mass.']),
  (3, 4):('Walk ~20 min from Ralph’s, take a short taxi or Uber, or take E from 5 Av/53 St downtown to 34 St–Penn Station.', []),
@@ -50,7 +51,7 @@ SHORT={
 SPLIT={
  0:[('Midtown and Fifth Avenue', range(2, 13))],
  1:[('Ferries, Chinatown and SoHo', range(2, 8)), ('Dinner and the Rockettes', [8, 9])],
- 2:[('Midtown', [1, 2, 5, 6, 7, 9, 10, 11]), ('Lower Manhattan', [3])],
+ 2:[('Midtown', [1, 2, 5, 6, 7, 8, 10, 11, 12]), ('Lower Manhattan', [3])],
  3:[('Midtown morning', range(1, 5)), ('Hilton to Brooklyn and Lower Manhattan', range(4, 11))],
  4:[('Brooklyn to LaGuardia', range(1, 4))],
 }

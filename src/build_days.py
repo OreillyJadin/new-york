@@ -14,7 +14,7 @@ META=[
       wear='Warm layers and a hat for the ferry decks, which get windy. Dressy casual for the Rockettes.',
       sticker='Happy birthday!'),
  dict(eyebrow='The big day out',long='Saturday, January 2',hotel='Hilton Garden Inn Times Square South',art='mid',
-      lead="Skate at Rockefeller, visit the 9/11 Museum, then have lunch at GOF. After SUMMIT and Grand Central, stop at the hotel before Frosty's. Head back after the Carnegie Club.",
+      lead="Skate at Rockefeller, visit the 9/11 Museum, then have lunch at GOF. After SUMMIT, stop at Grand Central for an optional Magnolia Bakery treat, then head to the hotel before Frosty's. Head back after the Carnegie Club.",
       wear="Pants or tights for Summit's mirrored floors (no short skirts, no stilettos). Business casual for the Carnegie Club (check its dress code).",
       sticker='Skate · Sunset · Drinks'),
  dict(eyebrow='Brooklyn',long='Sunday, January 3',hotel='Hampton Inn Brooklyn Downtown',art='bk',
@@ -22,7 +22,7 @@ META=[
       wear='Comfortable shoes and warm layers for the waterfront. Bring a hat if you take the ferry or walk onto the bridge.',
       sticker='Brooklyn day'),
  dict(eyebrow='Heading home',long='Monday, January 4',hotel='Home',art='fly',
-      lead='Leave the Hampton at 7:15am in an UberXL or SUV/minivan cab. Head straight to LaGuardia Terminal B for Southwest bag drop and security before the 10:30am flight. Magnolia Bakery is in Terminal C, not Terminal B.',
+      lead='Leave the Hampton at 7:15am in an UberXL or SUV/minivan cab. Head straight to LaGuardia Terminal B for Southwest bag drop and security before the 10:30am flight.',
       wear='Travel comfy.',sticker='See you soon, NYC'),
 ]
 TB={}

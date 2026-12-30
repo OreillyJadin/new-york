@@ -4,6 +4,7 @@ C=json.load(open('map-coords.json')); geo=json.load(open('boroughs.geojson'))
 MANHATTAN='Hilton Garden Inn New York Times Square South, 326 W 37th St, New York, NY 10018'
 BROOKLYN='Hampton Inn Brooklyn Downtown, 125 Flatbush Ave Ext, Brooklyn, NY 11201'
 MACYS="Macy's Herald Square, 151 W 34th St, New York, NY 10001"
+GRAND_CENTRAL='Grand Central Terminal, 89 E 42nd St, New York, NY 10017'
 LGA_B='LaGuardia Airport Terminal B, Central Terminal Dr, Queens, NY 11371'
 # (stop key or None for plans without a fixed location, time, short label, note)
 D=[
@@ -38,7 +39,8 @@ D=[
   ('National 9/11 Memorial & Museum, 180 Greenwich St, New York, NY 10007', '11:00am', '9/11 Memorial & Museum', 'Booked.'),
   (None, '1:30pm', 'GOF 🥞🥞', 'Reservation.'),
   ('SUMMIT One Vanderbilt, 45 E 42nd St, New York, NY 10017', '4:00pm', 'SUMMIT One Vanderbilt', 'Booked for sunset.'),
-  ('Grand Central Terminal, 89 E 42nd St, New York, NY 10017', '', 'Grand Central Terminal', ''),
+  (GRAND_CENTRAL, '', 'Grand Central Terminal', ''),
+  (GRAND_CENTRAL, '', 'Magnolia Bakery?', 'Optional stop for banana pudding or a cupcake inside Grand Central.'),
   (MANHATTAN, '', 'Back to the hotel', 'Grab a quick dinner to go in between.'),
   (None, '', 'Meet Jackson and Noell for drinks', ''),
   ("Frosty's Christmas Bar, 1604 Broadway, New York, NY 10019", '9:15pm', "Frosty's!", ''),
@@ -59,7 +61,7 @@ D=[
  ],
  [
   (BROOKLYN, '7:15am', 'Leave Hampton Inn Brooklyn Downtown', 'For 3 suitcases and 2 backpacks, reserve UberXL the night before (Uber Reserve) or request it 10–15 min before leaving. Alternatively, ask the front desk the night before to arrange an SUV/minivan taxi or car service, or check Curb for a suitable advance booking. Yellow cabs are less plentiful here than in Midtown, so don’t rely on a street hail. Skip the subway and Uber Shuttle: the LGA shuttle pickups are in Manhattan, not Downtown Brooklyn.'),
-  (LGA_B, '', 'Southwest bag drop at Terminal B', 'Aim to reach Terminal B by about 8:00am, with extra time for traffic, dropping one checked bag and clearing security. Magnolia Bakery is near Gate 60 in Terminal C (Delta), not Terminal B (Southwest). If you want Magnolia, pick it up in Manhattan earlier in the trip.'),
+  (LGA_B, '', 'Southwest bag drop at Terminal B', 'Aim to reach Terminal B by about 8:00am, with extra time for traffic, dropping one checked bag and clearing security.'),
   (LGA_B, '10:30am', 'Flight home', 'Southwest · Terminal B.'),
  ],
 ]
