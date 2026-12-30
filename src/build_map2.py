@@ -1,4 +1,5 @@
-import json, math, html
+import json, math, html, runpy
+HINTS=runpy.run_path('hints.py')['H']
 C=json.load(open('map-coords.json')); geo=json.load(open('boroughs.geojson'))
 MANHATTAN='Hilton Garden Inn New York Times Square South, 326 W 37th St, New York, NY 10018'
 BROOKLYN='Hampton Inn Brooklyn Downtown, 125 Flatbush Ave Ext, Brooklyn, NY 11201'
@@ -41,18 +42,17 @@ D=[
   (None, '', 'Meet Jackson and Noell for drinks', ''),
   ("Frosty's Christmas Bar, 1604 Broadway, New York, NY 10019", '9:15pm', "Frosty's!", ''),
   ('The Carnegie Club, 156 W 56th St, New York, NY 10019', '12:30am', 'The Carnegie Club 🍷', 'After midnight, early Sunday.'),
+  (MANHATTAN, '', 'Back to the hotel', ''),
  ],
  [
   ("St. Patrick's Cathedral, 5th Ave, New York, NY 10022", '8:00am', "Mass at St. Patrick's Cathedral", ''),
   ("Ralph's Coffee, 630 5th Ave, New York, NY 10111", '', "Ralph's Coffee", 'After Mass.'),
-  ('Brooklyn Bridge, New York, NY', '', 'Brooklyn Bridge walk', ''),
-  ('Pier 11 / Wall Street Ferry Landing, 11 South St, New York, NY 10004', '', 'Pier 11 ferry to DUMBO', ''),
-  ('DUMBO, Brooklyn, NY', '', 'DUMBO ferry landing', ''),
+  (BROOKLYN, '', 'Drop bags at Hampton Inn Brooklyn Downtown', 'Ask the front desk to hold your bags if the room isn’t ready yet.'),
   ("Juliana's Pizza, 19 Old Fulton St, Brooklyn, NY 11201", '', "Juliana's Pizza", ''),
   ('Brooklyn Bridge Park, Brooklyn, NY 11201', '', 'Brooklyn Bridge Park', ''),
   ('Pebble Beach, Brooklyn Bridge Park, Brooklyn, NY 11201', '', 'Pebble Beach', ''),
-  (BROOKLYN, '', 'Back to Hampton Inn Brooklyn Downtown', 'Jan 3 to Jan 4.'),
-  ('Fraunces Tavern, 54 Pearl St, New York, NY 10004', '', 'Fraunces Tavern? Devin ai guy?', ''),
+  (BROOKLYN, '', 'Back to Hampton Inn Brooklyn Downtown', 'Check in and freshen up. You’re here overnight.'),
+  ('Fraunces Tavern, 54 Pearl St, New York, NY 10004', '', 'Fraunces Tavern?', ''),
  ],
  [
   ('LaGuardia Airport', '', 'Magnolia Bakery at the airport', ''),
@@ -77,15 +77,15 @@ def hav(a,b):
     la1,lo1,la2,lo2=map(math.radians,[a[0],a[1],b[0],b[1]])
     h=math.sin((la2-la1)/2)**2+math.cos(la1)*math.cos(la2)*math.sin((lo2-lo1)/2)**2
     return 2*6371*math.asin(math.sqrt(h))
-FERRY={('NYC Ferry to St. George 🗽','St. George Ferry Terminal'):'NYC Ferry, about 20 min',('St. George Ferry Terminal','Staten Island Ferry 🗽'):'Staten Island Ferry, about 25 min, free',('Pier 11 ferry to DUMBO','DUMBO ferry landing'):'NYC Ferry, about 10 min'}
-def links(ca,cb,walk):
-    am='w' if walk else 'r'; gm='walking' if walk else 'transit'
-    return (f'https://maps.apple.com/?saddr={ca[0]},{ca[1]}&daddr={cb[0]},{cb[1]}&dirflg={am}',f'https://www.google.com/maps/dir/?api=1&origin={ca[0]},{ca[1]}&destination={cb[0]},{cb[1]}&travelmode={gm}')
+FERRY={('NYC Ferry to St. George 🗽','St. George Ferry Terminal'):'NYC Ferry, about 20 min',('St. George Ferry Terminal','Staten Island Ferry 🗽'):'Staten Island Ferry, about 25 min, free'}
+def links(ca,cb,mode):
+    am={'walking':'w','transit':'r','driving':'d'}[mode]
+    return (f'https://maps.apple.com/?saddr={ca[0]},{ca[1]}&daddr={cb[0]},{cb[1]}&dirflg={am}',f'https://www.google.com/maps/dir/?api=1&origin={ca[0]},{ca[1]}&destination={cb[0]},{cb[1]}&travelmode={mode}')
 data=[];VB=[];svg_days=[];sections=[];pad=45
 for di,stops in enumerate(D):
     col=COL[di]; stops_data=[]
     for i,(k,t,lbl,note) in enumerate(stops):
-        s=dict(n=i+1,key=k,time=t,label=lbl,note=note,addr='')
+        s=dict(n=i+1,key=k,time=t,label=lbl,note=note,addr='',tips=HINTS.get((di,i+1),(None,[]))[1])
         if k is not None:
             s.update(lat=C[k][0],lon=C[k][1],addr=', '.join(k.split(',')[1:]).strip())
         stops_data.append(s)
@@ -96,10 +96,11 @@ for di,stops in enumerate(D):
         km=hav(ca,cb); walk=round(km*1.3/4.8*60)
         leg=(a['label'],b['label'])
         fifth_ave=leg==('Stella 34 Trattoria','Louis Vuitton building')
-        how=FERRY.get(leg) or ('About 30 min walk via Fifth Avenue' if fifth_ave else '14 min walk' if b['label']=='Bond 45' else 'Same place' if km<0.05 else f'About {max(1,walk)} min walk' if walk<=25 else f'{km*0.621:.1f} mi: subway or Uber')
+        how=HINTS.get((di,b['n']),(None,[]))[0] or FERRY.get(leg) or ('About 30 min walk via Fifth Avenue' if fifth_ave else '14 min walk' if b['label']=='Bond 45' else 'Same place' if km<0.05 else f'About {max(1,walk)} min walk' if walk<=25 else f'{km*0.621:.1f} mi: subway or Uber')
         iswalk=(walk<=25 or fifth_ave) and leg not in FERRY
-        ap,gg=links(ca,cb,iswalk); legs.append(dict(i=i,frm=a['n'],to=b['n'],how=how,apple=ap,google=gg))
-        if b['n']==a['n']+1:
+        mode='driving' if leg==('The Carnegie Club 🍷','Back to the hotel') else 'walking' if iswalk else 'transit'
+        ap,gg=links(ca,cb,mode); legs.append(dict(i=i,frm=a['n'],to=b['n'],how=how,apple=ap,google=gg))
+        if b['n']==a['n']+1 or leg==('Back to the hotel',"Frosty's!"):
             b['how']=how; b['apple']=ap; b['google']=gg; b['from']=a['label']
     # unique places
     places={}
@@ -117,7 +118,7 @@ for di,stops in enumerate(D):
         g.append(f'<g class="pin" role="button" tabindex="0" aria-label="Stop {", ".join(map(str,nums))}: {html.escape(vis[0]["label"])}" data-day="{di}" data-n="{",".join(map(str,nums))}" data-x="{x:.2f}" data-y="{y:.2f}" style="cursor:pointer"><circle cx="{x:.2f}" cy="{y:.2f}" r="5" fill="{col}" stroke="#fff" stroke-width="1.5" vector-effect="non-scaling-stroke"/><text class="num" x="{x:.2f}" y="{y:.2f}" text-anchor="middle" dominant-baseline="central" fill="#fff" font-weight="700">{nums[0]}</text><text class="lbl" x="{x:.2f}" y="{y:.2f}" fill="#0f172a" font-weight="600" stroke="#fff" stroke-linejoin="round" paint-order="stroke">{html.escape(lab)}</text></g>')
     g.append('</g>'); svg_days.append(''.join(g))
     data.append(dict(name=NAMES[di],color=col,stops=stops_data))
-    rows=''.join(f'<tr id="leg-{di}-{l["to"]}" data-day="{di}" data-from="{l["frm"]}" data-to="{l["to"]}"><td data-numeric>{l["frm"]}→{l["to"]}</td><td>{html.escape(seq[l["i"]]["label"])} → <strong>{html.escape(seq[l["i"]+1]["label"])}</strong></td><td>{seq[l["i"]+1]["time"]}</td><td>{l["how"]}</td><td><a href="{l["apple"]}" target="_blank" rel="noopener">Apple Maps</a> · <a href="{l["google"]}" target="_blank" rel="noopener">Google Maps</a></td></tr>' for l in legs)
+    rows=''.join(f'<tr id="leg-{di}-{l["to"]}" data-day="{di}" data-from="{l["frm"]}" data-to="{l["to"]}"><td data-numeric>{l["frm"]}→{l["to"]}</td><td>{html.escape(seq[l["i"]]["label"])} → <strong>{html.escape(seq[l["i"]+1]["label"])}</strong></td><td>{seq[l["i"]+1]["time"]}</td><td>{html.escape(l["how"])}</td><td><a href="{html.escape(l["apple"])}" target="_blank" rel="noopener">Apple Maps</a> · <a href="{html.escape(l["google"])}" target="_blank" rel="noopener">Google Maps</a></td></tr>' for l in legs)
     full='https://www.google.com/maps/dir/'+'/'.join(f'{s["lat"]},{s["lon"]}' for s in seq)
     sections.append(f'''<section class="a-section" id="day-{di}"><h2 class="a-section__title"><span style="display:inline-block;width:12px;height:12px;border-radius:50%;background:{col};margin-right:8px"></span>{NAMES[di]} · {TITLES[di]}</h2>
 <p class="a-section__note"><a href="{full}" target="_blank" rel="noopener">Open the mapped stops as one route in Google Maps</a></p>
@@ -179,7 +180,7 @@ function select(p){{
   var visits=day.stops.filter(function(s){{return ns.indexOf(s.n)>-1;}}),s0=visits[0];
   var h='<p class="a-section__note"><span class="dot" style="background:'+day.color+'"></span>'+esc(day.name)+' · stop '+ns.join(', ')+'</p><h3 class="a-section__title">'+esc(s0.label)+'</h3>';
   if(s0.addr)h+='<p>'+esc(s0.addr)+'</p>';
-  h+='<ul>';visits.forEach(function(v){{h+='<li><strong>'+esc(v.label)+'</strong>'+(v.time?' · '+esc(v.time):'')+' (stop '+v.n+')'+(v.note?': '+esc(v.note):'')+(v.how?'<br><span class="a-section__note">From '+esc(v.from)+': '+esc(v.how)+' · <a href="'+v.apple+'" target="_blank" rel="noopener">Apple Maps</a> · <a href="'+v.google+'" target="_blank" rel="noopener">Google Maps</a></span>':'')+'</li>';}});h+='</ul>';
+  h+='<ul>';visits.forEach(function(v){{h+='<li><strong>'+esc(v.label)+'</strong>'+(v.time?' · '+esc(v.time):'')+' (stop '+v.n+')'+(v.note?': '+esc(v.note):'')+(v.how?'<br><span class="a-section__note">From '+esc(v.from)+': '+esc(v.how)+' · <a href="'+esc(v.apple)+'" target="_blank" rel="noopener">Apple Maps</a> · <a href="'+esc(v.google)+'" target="_blank" rel="noopener">Google Maps</a></span>':'')+v.tips.map(function(t){{return '<br>'+esc(t);}}).join('')+'</li>';}});h+='</ul>';
   h+='<p><a href="https://maps.apple.com/?q='+encodeURIComponent(s0.label)+'&ll='+s0.lat+','+s0.lon+'" target="_blank" rel="noopener">Open this place in Apple Maps</a> · <a href="https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(s0.key)+'" target="_blank" rel="noopener">Google Maps</a></p>';
   info.innerHTML=h;
   svg.querySelectorAll('.pin.sel').forEach(function(x){{x.classList.remove('sel');}});p.classList.add('sel');
