@@ -17,7 +17,8 @@ for day,title in zip(data,TITLES):
                 '| --- | --- | --- | --- | --- |'])
     for s in day['stops']:
         directions=f'[{s["how"]}]({s["google"]})' if s.get('google') else ''
-        out.append(f'| {s["time"]} | {s["label"]} | {s["addr"]} | {directions} | {s["note"]} |')
+        notes=' '.join(filter(None,[s['note'],*s['tips']]))
+        out.append(f'| {s["time"]} | {s["label"]} | {s["addr"]} | {directions} | {notes} |')
 out.extend(['','## Booked and reserved',''])
 out.extend(f'- {name}: {details}' for name,details in booking['DONE'])
 open('nyc-trip-brief-for-claude.md','w').write('\n'.join(out)+'\n')
