@@ -25,7 +25,7 @@ SHORT={
 }
 # Sub-maps per day: (caption, itinerary stop numbers)
 SPLIT={
- 0:[('Midtown and Fifth Avenue', range(2, 15))],
+ 0:[('Midtown and Fifth Avenue', range(2, 13))],
  1:[('Ferries, Chinatown and SoHo', range(2, 8)), ('Dinner and the Rockettes', [8, 9])],
  2:[('Midtown', [1, 2, 5, 6, 7, 9, 10]), ('Lower Manhattan', [3])],
  3:[('Midtown morning', [1, 2]), ('Brooklyn and Lower Manhattan', range(3, 11))],

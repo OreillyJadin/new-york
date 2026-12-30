@@ -10,8 +10,6 @@ D=[
   (MANHATTAN, '', 'Hilton Garden Inn Times Square South', 'Dec 31 to Jan 3.'),
   (MACYS, '', "Macy's windows", ''),
   (MACYS, '1:30pm', 'Stella 34 Trattoria', "In Macy's. Booked."),
-  ('Rockefeller Center Christmas Tree, 30 Rockefeller Plaza, New York, NY 10112', '', 'Rockefeller tree', ''),
-  ('FAO Schwarz, 30 Rockefeller Plaza, New York, NY 10112', '', 'FAO Schwarz?', 'Shopping.'),
   ('Louis Vuitton Trunk, 737 5th Ave, New York, NY 10022', '', 'Louis Vuitton building', ''),
   ('Abercrombie & Fitch, 720 5th Ave, New York, NY 10019', '', 'Abercrombie & Fitch', ''),
   ('Swarovski, 680 5th Ave, New York, NY 10019', '', 'Swarovski', ''),
@@ -96,8 +94,10 @@ for di,stops in enumerate(D):
     for i in range(len(seq)-1):
         a,b=seq[i],seq[i+1]; ca=(a['lat'],a['lon']); cb=(b['lat'],b['lon'])
         km=hav(ca,cb); walk=round(km*1.3/4.8*60)
-        how=FERRY.get((a['label'],b['label'])) or ('14 min walk' if b['label']=='Bond 45' else 'Same place' if km<0.05 else f'About {max(1,walk)} min walk' if walk<=25 else f'{km*0.621:.1f} mi: subway or Uber')
-        iswalk=walk<=25 and (a['label'],b['label']) not in FERRY
+        leg=(a['label'],b['label'])
+        fifth_ave=leg==('Stella 34 Trattoria','Louis Vuitton building')
+        how=FERRY.get(leg) or ('About 30 min walk via Fifth Avenue' if fifth_ave else '14 min walk' if b['label']=='Bond 45' else 'Same place' if km<0.05 else f'About {max(1,walk)} min walk' if walk<=25 else f'{km*0.621:.1f} mi: subway or Uber')
+        iswalk=(walk<=25 or fifth_ave) and leg not in FERRY
         ap,gg=links(ca,cb,iswalk); legs.append(dict(i=i,frm=a['n'],to=b['n'],how=how,apple=ap,google=gg))
         if b['n']==a['n']+1:
             b['how']=how; b['apple']=ap; b['google']=gg; b['from']=a['label']

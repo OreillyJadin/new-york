@@ -6,7 +6,7 @@ COL=['#1d3a8a','#d6336c','#2f7d4f','#c2410c','#57534e']
 DATES=['2026-12-31','2027-01-01','2027-01-02','2027-01-03','2027-01-04']
 META=[
  dict(eyebrow="New Year's Eve",long='Thursday, December 31',hotel='Hilton Garden Inn Times Square South',art='nye',
-      lead="Land around 11am, go to the hotel, then see Macy's windows and the Rockefeller tree around lunch at Stella 34. Shop Fifth Avenue and visit Central Park before changing for Bond 45.",
+      lead="Land around 11am, go to the hotel, then see Macy's windows and have lunch at Stella 34. Walk straight to the Louis Vuitton building via Fifth Avenue, then shop and visit Central Park before changing for Bond 45.",
       wear='Warm coat and walking shoes by day. Festive cocktail wear for Bond 45, plus a coat you can check.',
       sticker='Midnight toast'),
  dict(eyebrow='Your birthday',long='Friday, January 1',hotel='Hilton Garden Inn Times Square South',art='bday',
