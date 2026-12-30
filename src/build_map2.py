@@ -27,7 +27,7 @@ D=[
   ('St. George Ferry Terminal, 1 Bay St, Staten Island, NY 10301', '', 'St. George Ferry Terminal', 'Transfer to the Staten Island Ferry.'),
   ('Whitehall Terminal (Staten Island Ferry), 4 South St, New York, NY 10004', '', 'Staten Island Ferry 🗽', 'Arrive at Whitehall Terminal.'),
   ('New York Stock Exchange, 11 Wall St, New York, NY 10005', '', 'Wall Street walk?', ''),
-  ('Canal Street, New York, NY', '', 'Chinatown', ''),
+  ('Canal Street, New York, NY', '', 'Chinatown / Canal Street', 'Purse shopping along Canal Street — bring a little cash for haggling.'),
   ('SoHo shopping, Prince St & Broadway, New York, NY 10012', '', 'SoHo shopping', 'Go straight to dinner; no hotel stop.'),
   ("Del Frisco's Double Eagle Steakhouse, 1221 6th Ave, New York, NY 10020", '5:00pm', "Del Frisco's", 'Booked.'),
   ('Radio City Music Hall, 1260 6th Ave, New York, NY 10020', '7:00pm', 'Rockettes at Radio City', 'Booked.'),
