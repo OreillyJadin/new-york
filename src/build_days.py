@@ -10,7 +10,7 @@ META=[
       wear='Warm coat and walking shoes by day. Festive cocktail wear for Bond 45, plus a coat you can check.',
       sticker='Midnight toast'),
  dict(eyebrow='Your birthday',long='Friday, January 1',hotel='Hilton Garden Inn Times Square South',art='bday',
-      lead="Grab breakfast, take both ferries past the Statue of Liberty, then explore Chinatown and shop in SoHo. Go straight to Del Frisco's, followed by the Rockettes.",
+      lead="Grab breakfast, take both ferries past the Statue of Liberty, then explore Chinatown and shop in SoHo. Go straight to Del Frisco's, followed by the Rockettes and the Saks holiday light show.",
       wear='Warm layers and a hat for the ferry decks, which get windy. Dressy casual for the Rockettes.',
       sticker='Happy birthday!'),
  dict(eyebrow='The big day out',long='Saturday, January 2',hotel='Hilton Garden Inn Times Square South',art='mid',

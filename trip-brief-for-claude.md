@@ -36,6 +36,7 @@ The final itinerary. Blank times are flexible; question marks indicate tentative
 |  | SoHo shopping | Prince St & Broadway,  New York,  NY 10012 | [About 12 min walk](https://www.google.com/maps/dir/?api=1&origin=40.7177135,-73.999562&destination=40.724329,-73.997702&travelmode=walking) | Go straight to dinner; no hotel stop. |
 | 5:00pm | Del Frisco's | 1221 6th Ave,  New York,  NY 10020 | [D/F from Broadway–Lafayette St uptown to 47–50 Sts–Rockefeller Ctr, then walk ~4 min. Or take an Uber.](https://www.google.com/maps/dir/?api=1&origin=40.724329,-73.997702&destination=40.7595136,-73.9825069&travelmode=transit) | Booked. |
 | 7:00pm | Rockettes at Radio City | 1260 6th Ave,  New York,  NY 10020 | [About 4 min walk](https://www.google.com/maps/dir/?api=1&origin=40.7595136,-73.9825069&destination=40.7598116,-73.9792791&travelmode=walking) | Booked. |
+| ~8:30pm | Saks Fifth Avenue Holiday Light Show | 611 5th Ave,  New York,  NY 10022 | [About 2 min walk east from Radio City toward Fifth Avenue.](https://www.google.com/maps/dir/?api=1&origin=40.7598116,-73.9792791&destination=40.7581,-73.9772&travelmode=walking) | Saks is between 49th and 50th streets. Shows run every 10 min from 5pm to 11pm. Best view is from Rockefeller Center’s Channel Gardens across Fifth Ave. |
 
 ## Sat Jan 2 · Skating, sunset and a night out
 

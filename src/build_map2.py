@@ -32,6 +32,7 @@ D=[
   ('SoHo shopping, Prince St & Broadway, New York, NY 10012', '', 'SoHo shopping', 'Go straight to dinner; no hotel stop.'),
   ("Del Frisco's Double Eagle Steakhouse, 1221 6th Ave, New York, NY 10020", '5:00pm', "Del Frisco's", 'Booked.'),
   ('Radio City Music Hall, 1260 6th Ave, New York, NY 10020', '7:00pm', 'Rockettes at Radio City', 'Booked.'),
+  ('Saks Fifth Avenue, 611 5th Ave, New York, NY 10022', '~8:30pm', 'Saks Fifth Avenue Holiday Light Show', "Saks is between 49th and 50th streets. Shows run every 10 min from 5pm to 11pm. Best view is from Rockefeller Center’s Channel Gardens across Fifth Ave."),
  ],
  [
   ('Liberty Bagels, 260 W 35th St, New York, NY 10001', '', 'Liberty Bagels', ''),

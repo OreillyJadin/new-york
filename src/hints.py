@@ -7,6 +7,7 @@ H={
  (1, 2):(None, ['From the hotel: 1 from 34 St–Penn Station downtown to Chambers St, then walk ~8 min to the ferry. Or take an Uber.',
                 'Buy the outbound ticket in the NYC Ferry app. The Staten Island Ferry back is free.']),
  (1, 8):('D/F from Broadway–Lafayette St uptown to 47–50 Sts–Rockefeller Ctr, then walk ~4 min. Or take an Uber.', []),
+ (1, 10):('About 2 min walk east from Radio City toward Fifth Avenue.', []),
  (2, 2):(None, ['Check in at 8:40am for the 9:00am session.']),
  (2, 3):('E from 5 Av/53 St downtown to World Trade Center, then walk ~3 min. Or take an Uber.', []),
  (2, 7):('Same place (Lower Level Dining Concourse)', []),
@@ -35,6 +36,7 @@ SHORT={
  'St. George Ferry Terminal': 'St. George',
  'Staten Island Ferry 🗽': 'Staten Island Ferry',
  'Rockettes at Radio City': 'Rockettes',
+ 'Saks Fifth Avenue Holiday Light Show': 'Saks Light Show',
  '9/11 Memorial & Museum': '9/11 Museum',
  'SUMMIT One Vanderbilt': 'SUMMIT',
  'Grand Central Terminal': 'Grand Central',
@@ -50,7 +52,7 @@ SHORT={
 # Sub-maps per day: (caption, itinerary stop numbers)
 SPLIT={
  0:[('Midtown and Fifth Avenue', range(2, 13))],
- 1:[('Ferries, Chinatown and SoHo', range(2, 8)), ('Dinner and the Rockettes', [8, 9])],
+ 1:[('Ferries, Chinatown and SoHo', range(2, 8)), ('Dinner, the Rockettes and Saks', [8, 9, 10])],
  2:[('Midtown', [1, 2, 5, 6, 7, 8, 10, 11, 12]), ('Lower Manhattan', [3])],
  3:[('Midtown morning', range(1, 5)), ('Hilton to Brooklyn and Lower Manhattan', range(4, 11))],
  4:[('Brooklyn to LaGuardia', range(1, 4))],
