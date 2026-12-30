@@ -4,10 +4,11 @@ C=json.load(open('map-coords.json')); geo=json.load(open('boroughs.geojson'))
 MANHATTAN='Hilton Garden Inn New York Times Square South, 326 W 37th St, New York, NY 10018'
 BROOKLYN='Hampton Inn Brooklyn Downtown, 125 Flatbush Ave Ext, Brooklyn, NY 11201'
 MACYS="Macy's Herald Square, 151 W 34th St, New York, NY 10001"
+LGA_B='LaGuardia Airport Terminal B, Central Terminal Dr, Queens, NY 11371'
 # (stop key or None for plans without a fixed location, time, short label, note)
 D=[
  [
-  ('LaGuardia Airport', '~11:00am', 'Land at LaGuardia (LGA)', 'Allow ~20–30 min after landing to collect one checked bag before getting a ride to the Hilton. If taking an on-demand car, request it once you have the bag.'),
+  (LGA_B, '~11:00am', 'Land at LaGuardia Terminal B', 'Southwest arrives at Terminal B. Allow ~20–30 min to collect your one checked bag before heading to the Hilton.'),
   (MANHATTAN, '', 'Hilton Garden Inn Times Square South', 'Dec 31 to Jan 3.'),
   (MACYS, '', "Macy's windows", ''),
   (MACYS, '1:30pm', 'Stella 34 Trattoria', "In Macy's. Booked."),
@@ -57,9 +58,9 @@ D=[
   ('Fraunces Tavern, 54 Pearl St, New York, NY 10004', '7:00pm', 'Fraunces Tavern', 'Booked.'),
  ],
  [
-  (BROOKLYN, '7:15–7:30am', 'Leave Hampton Inn Brooklyn Downtown', 'Aim for the early end of the window if traffic looks heavy. Schedule a regular Uber with Reserve the night before, or request an on-demand car 10–15 min before you plan to leave. Don’t count on Uber Shuttle from Downtown Brooklyn; its LGA stops are in Manhattan.'),
-  ('LaGuardia Airport', '', 'Magnolia Bakery at the airport', 'Aim to reach LaGuardia around 8:00–8:15am. Check one bag and clear security before stopping at Magnolia, if time allows.'),
-  ('LaGuardia Airport', '10:30am', 'Flight home', ''),
+  (BROOKLYN, '7:15am', 'Leave Hampton Inn Brooklyn Downtown', 'For 3 suitcases and 2 backpacks, reserve UberXL the night before (Uber Reserve) or request it 10–15 min before leaving. Alternatively, ask the front desk the night before to arrange an SUV/minivan taxi or car service, or check Curb for a suitable advance booking. Yellow cabs are less plentiful here than in Midtown, so don’t rely on a street hail. Skip the subway and Uber Shuttle: the LGA shuttle pickups are in Manhattan, not Downtown Brooklyn.'),
+  (LGA_B, '', 'Southwest bag drop at Terminal B', 'Aim to reach Terminal B by about 8:00am, with extra time for traffic, dropping one checked bag and clearing security. Magnolia Bakery is near Gate 60 in Terminal C (Delta), not Terminal B (Southwest). If you want Magnolia, pick it up in Manhattan earlier in the trip.'),
+  (LGA_B, '10:30am', 'Flight home', 'Southwest · Terminal B.'),
  ],
 ]
 LAT0,LAT1,LON0,LON1=40.625,40.782,-74.085,-73.862
@@ -75,16 +76,18 @@ for f in geo['features']:
         paths.append('M'+' L'.join('%.1f,%.1f'%xy(la,lo) for lo,la in ring[::step])+' Z')
 COL=['#2563eb','#db2777','#059669','#d97706','#6b7280']
 NAMES=['Thu Dec 31','Fri Jan 1','Sat Jan 2','Sun Jan 3','Mon Jan 4']
-TITLES=['Arrival, Fifth Avenue shopping and NYE', "Ferries, Chinatown, SoHo and the Rockettes", 'Skating, sunset and a night out', 'Mass, then Brooklyn', 'Magnolia Bakery and the flight home']
+TITLES=['Arrival, Fifth Avenue shopping and NYE', "Ferries, Chinatown, SoHo and the Rockettes", 'Skating, sunset and a night out', 'Mass, then Brooklyn', 'LaGuardia Terminal B and the flight home']
 def hav(a,b):
     la1,lo1,la2,lo2=map(math.radians,[a[0],a[1],b[0],b[1]])
     h=math.sin((la2-la1)/2)**2+math.cos(la1)*math.cos(la2)*math.sin((lo2-lo1)/2)**2
     return 2*6371*math.asin(math.sqrt(h))
 FERRY={('NYC Ferry to St. George 🗽','St. George Ferry Terminal'):'NYC Ferry, about 20 min',('St. George Ferry Terminal','Staten Island Ferry 🗽'):'Staten Island Ferry, about 25 min, free'}
 MODES={
+    ('Land at LaGuardia Terminal B','Hilton Garden Inn Times Square South'):'driving',
     ('The Carnegie Club 🍷','Back to the hotel'):'driving',
     ('Leave Hilton Garden Inn Times Square South',"Mass at St. Patrick's Cathedral"):'transit',
-    ('Leave Hampton Inn Brooklyn Downtown','Magnolia Bakery at the airport'):'driving',
+    ('Pick up bags at Hilton Garden Inn Times Square South','Drop bags at Hampton Inn Brooklyn Downtown'):'driving',
+    ('Leave Hampton Inn Brooklyn Downtown','Southwest bag drop at Terminal B'):'driving',
 }
 def links(ca,cb,mode):
     am={'walking':'w','transit':'r','driving':'d'}[mode]

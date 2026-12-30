@@ -6,7 +6,7 @@ COL=['#1d3a8a','#d6336c','#2f7d4f','#c2410c','#57534e']
 DATES=['2026-12-31','2027-01-01','2027-01-02','2027-01-03','2027-01-04']
 META=[
  dict(eyebrow="New Year's Eve",long='Thursday, December 31',hotel='Hilton Garden Inn Times Square South',art='nye',
-      lead="Land around 11am and allow 20–30 min for one checked bag before heading to the hotel. Then see Macy's windows and have lunch at Stella 34. Walk straight to the Louis Vuitton building via Fifth Avenue, then shop and visit Central Park before changing for Bond 45.",
+      lead="Land at Terminal B around 11am and allow 20–30 min for one checked bag. Ask the taxi dispatcher for an SUV/minivan cab to the Hilton. Then see Macy's windows and have lunch at Stella 34. Walk straight to the Louis Vuitton building via Fifth Avenue, then shop and visit Central Park before changing for Bond 45.",
       wear='Warm coat and walking shoes by day. Festive cocktail wear for Bond 45, plus a coat you can check.',
       sticker='Midnight toast'),
  dict(eyebrow='Your birthday',long='Friday, January 1',hotel='Hilton Garden Inn Times Square South',art='bday',
@@ -22,7 +22,7 @@ META=[
       wear='Comfortable shoes and warm layers for the waterfront. Bring a hat if you take the ferry or walk onto the bridge.',
       sticker='Brooklyn day'),
  dict(eyebrow='Heading home',long='Monday, January 4',hotel='Home',art='fly',
-      lead='Leave the Hampton between 7:15 and 7:30am for LaGuardia. Aim to arrive around 8:00–8:15am for bag drop and security, then stop at Magnolia if there’s time before the 10:30am flight.',
+      lead='Leave the Hampton at 7:15am in an UberXL or SUV/minivan cab. Head straight to LaGuardia Terminal B for Southwest bag drop and security before the 10:30am flight. Magnolia Bakery is in Terminal C, not Terminal B.',
       wear='Travel comfy.',sticker='See you soon, NYC'),
 ]
 TB={}
@@ -34,7 +34,7 @@ TD={
  1:[('x',"Del Frisco's, 5:00pm",'Booked'),('x','Rockettes, 7:00pm','Booked'),('b','13a-nyc-ferry-st-george'),('d','Rockettes tickets ready on your phone')],
  2:[('x','Rockefeller Rink, 9:00am','Booked'),('x','9/11 Memorial & Museum, 11:00am','Booked'),('x','GOF 🥞🥞, 1:30pm','Reservation'),('x','SUMMIT One Vanderbilt, 4:00pm','Booked'),('d','Rink, museum and Summit tickets ready on your phone')],
  3:[('x','Fraunces Tavern, 7:00pm','Booked'),('d',"Check the 8am Mass time and confirm both hotels can hold your bags"),('d',"Check the DUMBO ferry schedule if you plan to ride")],
- 4:[('d','Check the flight status'),('d','If using Uber Reserve, schedule the airport ride the night before')],
+ 4:[('d','Check the flight status'),('d','If reserving a ride, confirm a 7:15am UberXL or SUV/minivan pickup the night before')],
 }
 MTA={'A':'#0039A6','C':'#0039A6','E':'#0039A6','B':'#FF6319','D':'#FF6319','F':'#FF6319','M':'#FF6319','N':'#FCCC0A','Q':'#FCCC0A','R':'#FCCC0A','W':'#FCCC0A','1':'#EE352E','2':'#EE352E','3':'#EE352E','4':'#00933C','5':'#00933C','6':'#00933C','7':'#B933AD','G':'#6CBE45','L':'#A7A9AC'}
 def bullets(txt):

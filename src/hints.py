@@ -1,7 +1,8 @@
 H={
- (0, 2):('Taxi or Uber (~25–45 min). Or take the free Q70 LaGuardia Link to Jackson Hts–Roosevelt Av, then E train toward Manhattan to 34 St–Penn Station. Walk ~5 min.',
-          ['Tap your phone or contactless card on the OMNY reader at the subway turnstile or on a paid bus. Use the same card or device for transfers.',
-           'Check live MTA directions before you leave: holiday and weekend service can change.']),
+ (0, 2):('Take a yellow cab from the official taxi stand outside Terminal B Arrivals (~25–45 min). Ask the dispatcher for an SUV or minivan cab to fit 3 suitcases and 2 backpacks.',
+          ['Budget ~$57–65 plus tip for a metered cab. There’s no NYE demand surge on the taxi meter, but traffic and tolls can affect the total.',
+           'At baggage claim, compare the live Uber quote. Budget estimates for NYE are ~$84–96 for UberX and ~$90–120 for UberXL, not guaranteed fares. Consider Uber if it’s under ~$60 and the vehicle can fit all your luggage; otherwise, stick with the cab. Ride-app pickup is on Level 2 of the Terminal B parking garage.',
+           'Skip Uber Shuttle.']),
  (0, 11):('N/R from 5 Av–59 St downtown to 34 St–Herald Sq, then walk ~8 min. Or take a taxi or Uber.', []),
  (1, 2):(None, ['From the hotel: 1 from 34 St–Penn Station downtown to Chambers St, then walk ~8 min to the ferry. Or take an Uber.',
                 'Buy the outbound ticket in the NYC Ferry app. The Staten Island Ferry back is free.']),
@@ -14,17 +15,17 @@ H={
  (3, 2):('E from 34 St–Penn Station uptown to 5 Av/53 St, then walk ~3 min. Or take a taxi or Uber (~10–15 min).',
           ['Aim to arrive before the 8:00am Mass.']),
  (3, 4):('Walk ~20 min from Ralph’s, take a short taxi or Uber, or take E from 5 Av/53 St downtown to 34 St–Penn Station.', []),
- (3, 5):('With bags, take a direct taxi or Uber from the Hilton (~25–35 min). Or take A/C from 34 St–Penn Station toward Brooklyn to Jay St–MetroTech, then walk ~10 min.', []),
+ (3, 5):('Take UberXL or ask the Hilton to hail an SUV/minivan yellow cab straight to the Hampton (~25–35 min). Skip the subway with 3 suitcases and 2 backpacks.', []),
  (3, 6):('From the Hampton: walk ~15 min or take a short Uber (~5 min) to Juliana’s in DUMBO.',
           ['Easiest: skip the bridge walk. After pizza, get the bridge views from Brooklyn Bridge Park and Pebble Beach. If the weather’s nice, you can still walk partway onto the bridge from Brooklyn.']),
  (3, 8):(None, ['Scenic option if you’re going straight to Fraunces: take NYC Ferry from DUMBO/Fulton Ferry to Pier 11/Wall St (~10 min plus the wait). It goes under the bridge. Check departures and buy your ticket in the app.']),
  (3, 10):('Leave the Hampton around 6:30pm. Take A/C from Jay St–MetroTech toward Manhattan to Fulton St, then walk ~8 min. Or take a taxi or Uber.', []),
- (4, 2):('Take a regular Uber, Lyft, or taxi from the Hampton to LaGuardia. Allow ~25–45 min via the BQE, depending on Monday morning traffic.', []),
+ (4, 2):('Take UberXL or an SUV/minivan cab to Southwest departures at LaGuardia Terminal B. Allow ~25–45 min via the BQE, depending on Monday morning traffic.', []),
 }
 SHORT={
  'Hilton Garden Inn Times Square South': 'Hotel',
  'Back to Hampton Inn Brooklyn Downtown': 'Hotel',
- 'Land at LaGuardia (LGA)': 'LGA',
+ 'Land at LaGuardia Terminal B': 'LGA Terminal B',
  "Macy's windows": "Macy's",
  'Stella 34 Trattoria': 'Stella 34',
  'Louis Vuitton building': 'Louis Vuitton',
@@ -43,7 +44,7 @@ SHORT={
  'Leave Hilton Garden Inn Times Square South': 'Hilton',
  'Pick up bags at Hilton Garden Inn Times Square South': 'Hilton bag pickup',
  'Leave Hampton Inn Brooklyn Downtown': 'Hampton Inn',
- 'Magnolia Bakery at the airport': 'LaGuardia',
+ 'Southwest bag drop at Terminal B': 'LGA Terminal B',
 }
 # Sub-maps per day: (caption, itinerary stop numbers)
 SPLIT={

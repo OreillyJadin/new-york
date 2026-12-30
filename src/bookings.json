@@ -252,7 +252,7 @@
  {
   "id": "12a-uber-lga-arrival",
   "item": "Uber Reserve — LGA arrival pickup to 326 W 37th St",
-  "target": "Thu Dec 31 · around 10:00am · LGA to 326 W 37th St · 2 people",
+  "target": "Thu Dec 31 · after baggage claim (~11:20–11:30am) · LGA Terminal B to 326 W 37th St · 2 people",
   "platform": "Uber Reserve",
   "book_url": "https://www.uber.com/global/en/r/airports/lga/pickup/",
   "opens_at_iso": null,
@@ -261,7 +261,7 @@
   "availability": "The date is within the booking horizon. Driver acceptance and a live fare were not checked; Uber says a driver is not guaranteed until driver details are sent.",
   "price": "No fixed fare can be given without selecting a ride type and confirming trip details. Reserve shows an upfront price and may include a reservation fee that varies by location, date, and time.",
   "cancellation": "Uber's LGA page says free cancellation is available until one hour before pickup or until a driver accepts, whichever condition applies. Other cancellation fees can vary by ride type and circumstances.",
-  "tips": "Add flight details for flight tracking, if available in the Reserve flow. Check ride-type-specific pickup and waiting terms when reviewing the fare.",
+  "tips": "The itinerary recommends an SUV/minivan yellow cab at Terminal B Arrivals. If choosing Uber instead, confirm room for three suitcases and two backpacks and check in-app pickup instructions.",
   "sources": [
    "https://www.uber.com/global/en/r/airports/lga/pickup/",
    "https://www.uber.com/us/en/ride/how-it-works/reserve/",
@@ -273,7 +273,7 @@
  {
   "id": "12b-uber-brooklyn-departure",
   "item": "Uber Reserve — Brooklyn to LGA departure",
-  "target": "Mon Jan 4 · 7:45am · 125 Flatbush Ave Ext, Brooklyn to LGA · 2 people",
+  "target": "Mon Jan 4 · 7:15am · 125 Flatbush Ave Ext, Brooklyn to LGA Terminal B · 2 people",
   "platform": "Uber Reserve",
   "book_url": "https://www.uber.com/us/en/ride/how-it-works/reserve/",
   "opens_at_iso": null,
@@ -282,7 +282,7 @@
   "availability": "The date is within the booking horizon. Driver acceptance and a live fare were not checked; Uber says a driver is not guaranteed until driver details are sent.",
   "price": "No fixed fare can be given without selecting a ride type and confirming trip details. Reserve shows an upfront price and the reservation fee may vary by location, date, and time.",
   "cancellation": "Cancellation terms vary by trip. Uber Help says free cancellation is generally available up to one hour before pickup; if a driver has accepted and cancellation is later, a fee may apply. Check the in-app terms for the exact amount.",
-  "tips": "Reserve can lock in an upfront fare, but a ride is not confirmed until driver details are provided. Leave extra time for the airport trip; no route estimate was requested.",
+  "tips": "Choose UberXL for three suitcases and two backpacks, or have the hotel arrange an SUV/minivan cab. A Reserve ride is not confirmed until driver details are provided. Allow about 25–45 minutes for the drive.",
   "sources": [
    "https://www.uber.com/us/en/ride/how-it-works/reserve/",
    "https://help.uber.com/riders/article/using-uber-reserve?nodeId=71708d67-bbac-4dda-9d32-53c2509bdd1b"
