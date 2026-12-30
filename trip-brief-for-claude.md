@@ -16,11 +16,11 @@ The final itinerary. Blank times are flexible; question marks indicate tentative
 | 1:30pm | Stella 34 Trattoria | 151 W 34th St,  New York,  NY 10001 | [Same place](https://www.google.com/maps/dir/?api=1&origin=40.7508895,-73.9892551&destination=40.7508895,-73.9892551&travelmode=walking) | In Macy's. Booked. |
 |  | Louis Vuitton building | 737 5th Ave,  New York,  NY 10022 | [About 30 min walk via Fifth Avenue](https://www.google.com/maps/dir/?api=1&origin=40.7508895,-73.9892551&destination=40.763095,-73.973655&travelmode=walking) |  |
 |  | Abercrombie & Fitch | 720 5th Ave,  New York,  NY 10019 | [About 2 min walk](https://www.google.com/maps/dir/?api=1&origin=40.763095,-73.973655&destination=40.7624494,-73.9745725&travelmode=walking) |  |
-|  | Swarovski | 680 5th Ave,  New York,  NY 10019 | [About 3 min walk](https://www.google.com/maps/dir/?api=1&origin=40.7624494,-73.9745725&destination=40.760979,-73.975909&travelmode=walking) |  |
+|  | Swarovski | 680 5th Ave,  New York,  NY 10019 | [About 3 min walk](https://www.google.com/maps/dir/?api=1&origin=40.7624494,-73.9745725&destination=40.760979,-73.975909&travelmode=walking) | Head to the second-floor Nespresso café for free coffee. |
 |  | Bergdorf Goodman | 754 5th Ave,  New York,  NY 10019 | [About 6 min walk](https://www.google.com/maps/dir/?api=1&origin=40.760979,-73.975909&destination=40.7635908,-73.973738&travelmode=walking) |  |
 |  | The Plaza | 768 5th Ave,  New York,  NY 10019 | [About 2 min walk](https://www.google.com/maps/dir/?api=1&origin=40.7635908,-73.973738&destination=40.7644598,-73.9744941&travelmode=walking) |  |
 |  | Central Park | Central Park,  New York,  NY 10019 | [About 3 min walk](https://www.google.com/maps/dir/?api=1&origin=40.7644598,-73.9744941&destination=40.766,-73.9743&travelmode=walking) |  |
-| 5:00pm | Back to the hotel | 326 W 37th St,  New York,  NY 10018 | [1.3 mi: subway or Uber](https://www.google.com/maps/dir/?api=1&origin=40.766,-73.9743&destination=40.754473,-73.9936023&travelmode=transit) | Be back by 5pm to change. |
+| 4:30pm | Back to the hotel | 326 W 37th St,  New York,  NY 10018 | [1.3 mi: subway or Uber](https://www.google.com/maps/dir/?api=1&origin=40.766,-73.9743&destination=40.754473,-73.9936023&travelmode=transit) | Be back by 4:30pm to change. |
 | 6:30pm | Bond 45 | 221 W 46th St,  New York,  NY 10036 | [14 min walk](https://www.google.com/maps/dir/?api=1&origin=40.754473,-73.9936023&destination=40.7592344,-73.9863162&travelmode=walking) | 14 min walk from the hotel. |
 
 ## Fri Jan 1 · Ferries, Chinatown, SoHo and the Rockettes

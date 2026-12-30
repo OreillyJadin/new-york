@@ -12,11 +12,11 @@ D=[
   (MACYS, '1:30pm', 'Stella 34 Trattoria', "In Macy's. Booked."),
   ('Louis Vuitton Trunk, 737 5th Ave, New York, NY 10022', '', 'Louis Vuitton building', ''),
   ('Abercrombie & Fitch, 720 5th Ave, New York, NY 10019', '', 'Abercrombie & Fitch', ''),
-  ('Swarovski, 680 5th Ave, New York, NY 10019', '', 'Swarovski', ''),
+  ('Swarovski, 680 5th Ave, New York, NY 10019', '', 'Swarovski', 'Head to the second-floor Nespresso café for free coffee.'),
   ('Bergdorf Goodman, 754 5th Ave, New York, NY 10019', '', 'Bergdorf Goodman', ''),
   ('The Plaza, 768 5th Ave, New York, NY 10019', '', 'The Plaza', ''),
   ('Gapstow Bridge, Central Park, New York, NY 10019', '', 'Central Park', ''),
-  (MANHATTAN, '5:00pm', 'Back to the hotel', 'Be back by 5pm to change.'),
+  (MANHATTAN, '4:30pm', 'Back to the hotel', 'Be back by 4:30pm to change.'),
   ('Bond 45, 221 W 46th St, New York, NY 10036', '6:30pm', 'Bond 45', '14 min walk from the hotel.'),
  ],
  [
