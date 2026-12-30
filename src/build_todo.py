@@ -14,6 +14,7 @@ DONE=[
  ('9/11 Memorial & Museum', 'Sat Jan 2 · 11:00am'),
  ('GOF 🥞🥞', 'Sat Jan 2 · 1:30pm reservation'),
  ('SUMMIT One Vanderbilt', 'Sat Jan 2 · 4:00pm for sunset'),
+ ('Fraunces Tavern', 'Sun Jan 3 · 7:00pm'),
 ]
 HOTELS=[
  ('Hilton Garden Inn Times Square South', 'Dec 31 to Jan 3'),

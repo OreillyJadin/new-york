@@ -11,14 +11,15 @@ H={
  (2, 7):('7 from Grand Central–42 St toward Hudson Yards to 34 St–Hudson Yards, then walk ~8 min. Or take a taxi or Uber.', []),
  (2, 9):('From the hotel: walk ~18 min, or take C/E from 34 St–Penn Station uptown to 50 St, then walk ~4 min.', []),
  (2, 11):('Late night: a taxi or Uber (~10 min) is easiest. Or take E from 7 Av downtown to 34 St–Penn Station, then walk ~5 min.', []),
- (3, 1):(None, ['From the Hilton: E from 34 St–Penn Station uptown to 5 Av/53 St, then walk ~3 min. Or take a taxi or Uber.',
-                'Check out of the Hilton this morning. If you don’t want to carry bags to Mass, ask the bell desk to hold them until after coffee.']),
- (3, 3):('With bags, a taxi or Uber is easiest. Or take F from 47–50 Sts–Rockefeller Ctr toward Brooklyn to Jay St–MetroTech, then walk ~10 min.',
-          ['If you left bags at the Hilton, collect them first and go straight to the Hampton Inn.']),
- (3, 4):('From the Hampton: walk ~15 min or take a short Uber (~5 min) to Juliana’s in DUMBO.',
+ (3, 2):('E from 34 St–Penn Station uptown to 5 Av/53 St, then walk ~3 min. Or take a taxi or Uber (~10–15 min).',
+          ['Aim to arrive before the 8:00am Mass.']),
+ (3, 4):('Walk ~20 min from Ralph’s, take a short taxi or Uber, or take E from 5 Av/53 St downtown to 34 St–Penn Station.', []),
+ (3, 5):('With bags, take a direct taxi or Uber from the Hilton (~25–35 min). Or take A/C from 34 St–Penn Station toward Brooklyn to Jay St–MetroTech, then walk ~10 min.', []),
+ (3, 6):('From the Hampton: walk ~15 min or take a short Uber (~5 min) to Juliana’s in DUMBO.',
           ['Easiest: skip the bridge walk. After pizza, get the bridge views from Brooklyn Bridge Park and Pebble Beach. If the weather’s nice, you can still walk partway onto the bridge from Brooklyn.']),
- (3, 6):(None, ['Scenic option if you’re going straight to Fraunces: take NYC Ferry from DUMBO/Fulton Ferry to Pier 11/Wall St (~10 min plus the wait). It goes under the bridge. Check departures and buy your ticket in the app.']),
- (3, 8):('A/C from Jay St–MetroTech toward Manhattan to Fulton St, then walk ~8 min. Or take a taxi or Uber.', []),
+ (3, 8):(None, ['Scenic option if you’re going straight to Fraunces: take NYC Ferry from DUMBO/Fulton Ferry to Pier 11/Wall St (~10 min plus the wait). It goes under the bridge. Check departures and buy your ticket in the app.']),
+ (3, 10):('Leave the Hampton around 6:30pm. Take A/C from Jay St–MetroTech toward Manhattan to Fulton St, then walk ~8 min. Or take a taxi or Uber.', []),
+ (4, 2):('Take a regular Uber, Lyft, or taxi from the Hampton to LaGuardia. Allow ~25–45 min via the BQE, depending on Monday morning traffic.', []),
 }
 SHORT={
  'Hilton Garden Inn Times Square South': 'Hotel',
@@ -39,6 +40,9 @@ SHORT={
  'Back to the hotel': 'Hotel',
  "Mass at St. Patrick's Cathedral": "St. Patrick's",
  'Drop bags at Hampton Inn Brooklyn Downtown': 'Hampton Inn',
+ 'Leave Hilton Garden Inn Times Square South': 'Hilton',
+ 'Pick up bags at Hilton Garden Inn Times Square South': 'Hilton bag pickup',
+ 'Leave Hampton Inn Brooklyn Downtown': 'Hampton Inn',
  'Magnolia Bakery at the airport': 'LaGuardia',
 }
 # Sub-maps per day: (caption, itinerary stop numbers)
@@ -46,6 +50,6 @@ SPLIT={
  0:[('Midtown and Fifth Avenue', range(2, 13))],
  1:[('Ferries, Chinatown and SoHo', range(2, 8)), ('Dinner and the Rockettes', [8, 9])],
  2:[('Midtown', [1, 2, 5, 6, 7, 9, 10, 11]), ('Lower Manhattan', [3])],
- 3:[('Midtown morning', [1, 2]), ('Brooklyn and Lower Manhattan', range(3, 9))],
- 4:[('At the airport', [1, 2])],
+ 3:[('Midtown morning', range(1, 5)), ('Hilton to Brooklyn and Lower Manhattan', range(4, 11))],
+ 4:[('Brooklyn to LaGuardia', range(1, 4))],
 }

@@ -10,7 +10,7 @@ The final itinerary. Blank times are flexible; question marks indicate tentative
 
 | Time | Stop | Address | Directions | Notes |
 | --- | --- | --- | --- | --- |
-| ~11:00am | Land at LaGuardia (LGA) |  |  |  |
+| ~11:00am | Land at LaGuardia (LGA) |  |  | Allow ~20–30 min after landing to collect one checked bag before getting a ride to the Hilton. If taking an on-demand car, request it once you have the bag. |
 |  | Hilton Garden Inn Times Square South | 326 W 37th St,  New York,  NY 10018 | [Taxi or Uber (~25–45 min). Or take the free Q70 LaGuardia Link to Jackson Hts–Roosevelt Av, then E train toward Manhattan to 34 St–Penn Station. Walk ~5 min.](https://www.google.com/maps/dir/?api=1&origin=40.7757145,-73.873364&destination=40.754473,-73.9936023&travelmode=transit) | Dec 31 to Jan 3. Tap your phone or contactless card on the OMNY reader at the subway turnstile or on a paid bus. Use the same card or device for transfers. Check live MTA directions before you leave: holiday and weekend service can change. |
 |  | Macy's windows | 151 W 34th St,  New York,  NY 10001 | [About 9 min walk](https://www.google.com/maps/dir/?api=1&origin=40.754473,-73.9936023&destination=40.7508895,-73.9892551&travelmode=walking) |  |
 | 1:30pm | Stella 34 Trattoria | 151 W 34th St,  New York,  NY 10001 | [Same place](https://www.google.com/maps/dir/?api=1&origin=40.7508895,-73.9892551&destination=40.7508895,-73.9892551&travelmode=walking) | In Macy's. Booked. |
@@ -57,20 +57,23 @@ The final itinerary. Blank times are flexible; question marks indicate tentative
 
 | Time | Stop | Address | Directions | Notes |
 | --- | --- | --- | --- | --- |
-| 8:00am | Mass at St. Patrick's Cathedral | 5th Ave,  New York,  NY 10022 |  | From the Hilton: E from 34 St–Penn Station uptown to 5 Av/53 St, then walk ~3 min. Or take a taxi or Uber. Check out of the Hilton this morning. If you don’t want to carry bags to Mass, ask the bell desk to hold them until after coffee. |
+| 7:30am | Leave Hilton Garden Inn Times Square South | 326 W 37th St,  New York,  NY 10018 |  | Check out and leave bags at the bell desk before heading to Mass, or leave them in the room if the hotel confirms you can check out after coffee. |
+| 8:00am | Mass at St. Patrick's Cathedral | 5th Ave,  New York,  NY 10022 | [E from 34 St–Penn Station uptown to 5 Av/53 St, then walk ~3 min. Or take a taxi or Uber (~10–15 min).](https://www.google.com/maps/dir/?api=1&origin=40.754473,-73.9936023&destination=40.7585578,-73.9763641&travelmode=transit) | Aim to arrive before the 8:00am Mass. |
 |  | Ralph's Coffee | 630 5th Ave,  New York,  NY 10111 | [About 1 min walk](https://www.google.com/maps/dir/?api=1&origin=40.7585578,-73.9763641&destination=40.7590028,-73.9770864&travelmode=walking) | After Mass. |
-|  | Drop bags at Hampton Inn Brooklyn Downtown | 125 Flatbush Ave Ext,  Brooklyn,  NY 11201 | [With bags, a taxi or Uber is easiest. Or take F from 47–50 Sts–Rockefeller Ctr toward Brooklyn to Jay St–MetroTech, then walk ~10 min.](https://www.google.com/maps/dir/?api=1&origin=40.7590028,-73.9770864&destination=40.695678,-73.9840261&travelmode=transit) | Ask the front desk to hold your bags if the room isn’t ready yet. If you left bags at the Hilton, collect them first and go straight to the Hampton Inn. |
+| ~10:00am | Pick up bags at Hilton Garden Inn Times Square South | 326 W 37th St,  New York,  NY 10018 | [Walk ~20 min from Ralph’s, take a short taxi or Uber, or take E from 5 Av/53 St downtown to 34 St–Penn Station.](https://www.google.com/maps/dir/?api=1&origin=40.7590028,-73.9770864&destination=40.754473,-73.9936023&travelmode=walking) | Pick up bags after coffee and finish checkout if needed. You’re still in Midtown, so you can go straight to Brooklyn with your bags instead of carrying them to Mass and coffee. |
+|  | Drop bags at Hampton Inn Brooklyn Downtown | 125 Flatbush Ave Ext,  Brooklyn,  NY 11201 | [With bags, take a direct taxi or Uber from the Hilton (~25–35 min). Or take A/C from 34 St–Penn Station toward Brooklyn to Jay St–MetroTech, then walk ~10 min.](https://www.google.com/maps/dir/?api=1&origin=40.754473,-73.9936023&destination=40.695678,-73.9840261&travelmode=transit) | Ask the front desk to hold your bags if the room isn’t ready yet. |
 |  | Juliana's Pizza | 19 Old Fulton St,  Brooklyn,  NY 11201 | [From the Hampton: walk ~15 min or take a short Uber (~5 min) to Juliana’s in DUMBO.](https://www.google.com/maps/dir/?api=1&origin=40.695678,-73.9840261&destination=40.7027428,-73.9934333&travelmode=walking) | Easiest: skip the bridge walk. After pizza, get the bridge views from Brooklyn Bridge Park and Pebble Beach. If the weather’s nice, you can still walk partway onto the bridge from Brooklyn. |
 |  | Brooklyn Bridge Park | Brooklyn,  NY 11201 | [About 6 min walk](https://www.google.com/maps/dir/?api=1&origin=40.7027428,-73.9934333&destination=40.7008598,-73.9966225&travelmode=walking) |  |
 |  | Pebble Beach | Brooklyn Bridge Park,  Brooklyn,  NY 11201 | [About 11 min walk](https://www.google.com/maps/dir/?api=1&origin=40.7008598,-73.9966225&destination=40.7037,-73.9893&travelmode=walking) | Scenic option if you’re going straight to Fraunces: take NYC Ferry from DUMBO/Fulton Ferry to Pier 11/Wall St (~10 min plus the wait). It goes under the bridge. Check departures and buy your ticket in the app. |
 |  | Back to Hampton Inn Brooklyn Downtown | 125 Flatbush Ave Ext,  Brooklyn,  NY 11201 | [About 16 min walk](https://www.google.com/maps/dir/?api=1&origin=40.7037,-73.9893&destination=40.695678,-73.9840261&travelmode=walking) | Check in and freshen up. You’re here overnight. |
-|  | Fraunces Tavern? | 54 Pearl St,  New York,  NY 10004 | [A/C from Jay St–MetroTech toward Manhattan to Fulton St, then walk ~8 min. Or take a taxi or Uber.](https://www.google.com/maps/dir/?api=1&origin=40.695678,-73.9840261&destination=40.70342,-74.01136&travelmode=transit) |  |
+| 7:00pm | Fraunces Tavern | 54 Pearl St,  New York,  NY 10004 | [Leave the Hampton around 6:30pm. Take A/C from Jay St–MetroTech toward Manhattan to Fulton St, then walk ~8 min. Or take a taxi or Uber.](https://www.google.com/maps/dir/?api=1&origin=40.695678,-73.9840261&destination=40.70342,-74.01136&travelmode=transit) | Booked. |
 
 ## Mon Jan 4 · Magnolia Bakery and the flight home
 
 | Time | Stop | Address | Directions | Notes |
 | --- | --- | --- | --- | --- |
-|  | Magnolia Bakery at the airport |  |  |  |
+| 7:15–7:30am | Leave Hampton Inn Brooklyn Downtown | 125 Flatbush Ave Ext,  Brooklyn,  NY 11201 |  | Aim for the early end of the window if traffic looks heavy. Schedule a regular Uber with Reserve the night before, or request an on-demand car 10–15 min before you plan to leave. Don’t count on Uber Shuttle from Downtown Brooklyn; its LGA stops are in Manhattan. |
+|  | Magnolia Bakery at the airport |  | [Take a regular Uber, Lyft, or taxi from the Hampton to LaGuardia. Allow ~25–45 min via the BQE, depending on Monday morning traffic.](https://www.google.com/maps/dir/?api=1&origin=40.695678,-73.9840261&destination=40.7757145,-73.873364&travelmode=driving) | Aim to reach LaGuardia around 8:00–8:15am. Check one bag and clear security before stopping at Magnolia, if time allows. |
 | 10:30am | Flight home |  | [Same place](https://www.google.com/maps/dir/?api=1&origin=40.7757145,-73.873364&destination=40.7757145,-73.873364&travelmode=walking) |  |
 
 ## Booked and reserved
@@ -82,3 +85,4 @@ The final itinerary. Blank times are flexible; question marks indicate tentative
 - 9/11 Memorial & Museum: Sat Jan 2 · 11:00am
 - GOF 🥞🥞: Sat Jan 2 · 1:30pm reservation
 - SUMMIT One Vanderbilt: Sat Jan 2 · 4:00pm for sunset
+- Fraunces Tavern: Sun Jan 3 · 7:00pm

@@ -7,7 +7,7 @@ MACYS="Macy's Herald Square, 151 W 34th St, New York, NY 10001"
 # (stop key or None for plans without a fixed location, time, short label, note)
 D=[
  [
-  ('LaGuardia Airport', '~11:00am', 'Land at LaGuardia (LGA)', ''),
+  ('LaGuardia Airport', '~11:00am', 'Land at LaGuardia (LGA)', 'Allow ~20–30 min after landing to collect one checked bag before getting a ride to the Hilton. If taking an on-demand car, request it once you have the bag.'),
   (MANHATTAN, '', 'Hilton Garden Inn Times Square South', 'Dec 31 to Jan 3.'),
   (MACYS, '', "Macy's windows", ''),
   (MACYS, '1:30pm', 'Stella 34 Trattoria', "In Macy's. Booked."),
@@ -45,17 +45,20 @@ D=[
   (MANHATTAN, '', 'Back to the hotel', ''),
  ],
  [
+  (MANHATTAN, '7:30am', 'Leave Hilton Garden Inn Times Square South', 'Check out and leave bags at the bell desk before heading to Mass, or leave them in the room if the hotel confirms you can check out after coffee.'),
   ("St. Patrick's Cathedral, 5th Ave, New York, NY 10022", '8:00am', "Mass at St. Patrick's Cathedral", ''),
   ("Ralph's Coffee, 630 5th Ave, New York, NY 10111", '', "Ralph's Coffee", 'After Mass.'),
+  (MANHATTAN, '~10:00am', 'Pick up bags at Hilton Garden Inn Times Square South', 'Pick up bags after coffee and finish checkout if needed. You’re still in Midtown, so you can go straight to Brooklyn with your bags instead of carrying them to Mass and coffee.'),
   (BROOKLYN, '', 'Drop bags at Hampton Inn Brooklyn Downtown', 'Ask the front desk to hold your bags if the room isn’t ready yet.'),
   ("Juliana's Pizza, 19 Old Fulton St, Brooklyn, NY 11201", '', "Juliana's Pizza", ''),
   ('Brooklyn Bridge Park, Brooklyn, NY 11201', '', 'Brooklyn Bridge Park', ''),
   ('Pebble Beach, Brooklyn Bridge Park, Brooklyn, NY 11201', '', 'Pebble Beach', ''),
   (BROOKLYN, '', 'Back to Hampton Inn Brooklyn Downtown', 'Check in and freshen up. You’re here overnight.'),
-  ('Fraunces Tavern, 54 Pearl St, New York, NY 10004', '', 'Fraunces Tavern?', ''),
+  ('Fraunces Tavern, 54 Pearl St, New York, NY 10004', '7:00pm', 'Fraunces Tavern', 'Booked.'),
  ],
  [
-  ('LaGuardia Airport', '', 'Magnolia Bakery at the airport', ''),
+  (BROOKLYN, '7:15–7:30am', 'Leave Hampton Inn Brooklyn Downtown', 'Aim for the early end of the window if traffic looks heavy. Schedule a regular Uber with Reserve the night before, or request an on-demand car 10–15 min before you plan to leave. Don’t count on Uber Shuttle from Downtown Brooklyn; its LGA stops are in Manhattan.'),
+  ('LaGuardia Airport', '', 'Magnolia Bakery at the airport', 'Aim to reach LaGuardia around 8:00–8:15am. Check one bag and clear security before stopping at Magnolia, if time allows.'),
   ('LaGuardia Airport', '10:30am', 'Flight home', ''),
  ],
 ]
@@ -78,6 +81,11 @@ def hav(a,b):
     h=math.sin((la2-la1)/2)**2+math.cos(la1)*math.cos(la2)*math.sin((lo2-lo1)/2)**2
     return 2*6371*math.asin(math.sqrt(h))
 FERRY={('NYC Ferry to St. George 🗽','St. George Ferry Terminal'):'NYC Ferry, about 20 min',('St. George Ferry Terminal','Staten Island Ferry 🗽'):'Staten Island Ferry, about 25 min, free'}
+MODES={
+    ('The Carnegie Club 🍷','Back to the hotel'):'driving',
+    ('Leave Hilton Garden Inn Times Square South',"Mass at St. Patrick's Cathedral"):'transit',
+    ('Leave Hampton Inn Brooklyn Downtown','Magnolia Bakery at the airport'):'driving',
+}
 def links(ca,cb,mode):
     am={'walking':'w','transit':'r','driving':'d'}[mode]
     return (f'https://maps.apple.com/?saddr={ca[0]},{ca[1]}&daddr={cb[0]},{cb[1]}&dirflg={am}',f'https://www.google.com/maps/dir/?api=1&origin={ca[0]},{ca[1]}&destination={cb[0]},{cb[1]}&travelmode={mode}')
@@ -98,7 +106,7 @@ for di,stops in enumerate(D):
         fifth_ave=leg==('Stella 34 Trattoria','Louis Vuitton building')
         how=HINTS.get((di,b['n']),(None,[]))[0] or FERRY.get(leg) or ('About 30 min walk via Fifth Avenue' if fifth_ave else '14 min walk' if b['label']=='Bond 45' else 'Same place' if km<0.05 else f'About {max(1,walk)} min walk' if walk<=25 else f'{km*0.621:.1f} mi: subway or Uber')
         iswalk=(walk<=25 or fifth_ave) and leg not in FERRY
-        mode='driving' if leg==('The Carnegie Club 🍷','Back to the hotel') else 'walking' if iswalk else 'transit'
+        mode=MODES.get(leg,'walking' if iswalk else 'transit')
         ap,gg=links(ca,cb,mode); legs.append(dict(i=i,frm=a['n'],to=b['n'],how=how,apple=ap,google=gg))
         if b['n']==a['n']+1 or leg==('Back to the hotel',"Frosty's!"):
             b['how']=how; b['apple']=ap; b['google']=gg; b['from']=a['label']
