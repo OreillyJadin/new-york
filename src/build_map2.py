@@ -53,8 +53,8 @@ D=[
   (BROOKLYN, '', 'Drop bags at Hampton Inn Brooklyn Downtown', 'Ask the front desk to hold your bags if the room isn’t ready yet.'),
   ("Juliana's Pizza, 19 Old Fulton St, Brooklyn, NY 11201", '', "Juliana's Pizza", ''),
   ('Brooklyn Bridge Park, Brooklyn, NY 11201', '', 'Brooklyn Bridge Park', ''),
-  ('Pebble Beach, Brooklyn Bridge Park, Brooklyn, NY 11201', '', 'Pebble Beach', ''),
-  (BROOKLYN, '', 'Back to Hampton Inn Brooklyn Downtown', 'Check in and freshen up. You’re here overnight.'),
+  ('Pebble Beach, Brooklyn Bridge Park, Brooklyn, NY 11201', '~4:15pm', 'Pebble Beach', 'Arrive by about 4:15pm and stay for sunset around 4:41pm.'),
+  (BROOKLYN, '', 'Back to Hampton Inn Brooklyn Downtown', 'Walk back after sunset to check in and freshen up before leaving around 6:30pm for your 7:00pm Fraunces Tavern reservation. You’re here overnight.'),
   ('Fraunces Tavern, 54 Pearl St, New York, NY 10004', '7:00pm', 'Fraunces Tavern', 'Booked.'),
  ],
  [
