@@ -10,7 +10,7 @@ META=[
       wear='Warm coat and walking shoes by day. Festive cocktail wear for Bond 45, plus a coat you can check.',
       sticker='Midnight toast'),
  dict(eyebrow='Your birthday',long='Friday, January 1',hotel='Hilton Garden Inn Times Square South',art='bday',
-      lead="Grab breakfast, take both ferries past the Statue of Liberty, then have lunch in Chinatown and shop in SoHo. Go straight to Del Frisco's, followed by the Rockettes and the Saks holiday light show.",
+      lead="Grab breakfast, take both ferries past the Statue of Liberty, then have lunch in Chinatown and shop in SoHo. Pick a casual dinner near Radio City before the 7:00pm Rockettes and the Saks holiday light show.",
       wear='Warm layers and a hat for the ferry decks, which get windy. Dressy casual for the Rockettes.',
       sticker='Happy birthday!'),
  dict(eyebrow='The big day out',long='Saturday, January 2',hotel='Hilton Garden Inn Times Square South',art='mid',
@@ -31,7 +31,7 @@ def bk(i,prefer='now'):
     v=TB[i]; return v.get(prefer) or v.get('later') or v.get('now')
 TD={
  0:[('x','Stella 34, 1:30pm','Booked')],
- 1:[('x',"Del Frisco's, 5:00pm",'Booked'),('x','Rockettes, 7:00pm','Booked'),('b','13a-nyc-ferry-st-george'),('d','Rockettes tickets ready on your phone')],
+ 1:[('x','Rockettes, 7:00pm','Booked'),('b','13a-nyc-ferry-st-george'),('d','Rockettes tickets ready on your phone')],
  2:[('x','Rockefeller Rink, 9:00am','Booked'),('x','9/11 Memorial & Museum, 11:00am','Booked'),('x','GOF 🥞🥞, 1:30pm','Reservation'),('x','SUMMIT One Vanderbilt, 4:00pm','Booked'),('d','Rink, museum and Summit tickets ready on your phone')],
  3:[('x','Fraunces Tavern, 7:00pm','Booked'),('d',"Check the 8am Mass time and confirm both hotels can hold your bags"),('d',"Check the DUMBO ferry schedule if you plan to ride")],
  4:[('d','Check the flight status'),('d','If reserving a ride, confirm a 7:15am UberXL or SUV/minivan pickup the night before')],
@@ -181,6 +181,7 @@ for di,(d,m) in enumerate(zip(data,META)):
             hint=f'<span class="howt">{bullets(s["how"])}</span> ' if s.get('how') else ''
             how=f'<div class="how">{hint}<span class="maplinks">{g["map_links"](s)}</span></div>'
         tip=''.join(f'<li>{bullets(x)}</li>' for x in s['tips'])
+        tip+=''.join(f'<li><strong>{E(o["place_name"])}</strong> — {E(o["addr"])}. {E(o["note"])}<br>{g["map_links"](o)}</li>' for o in s.get('options',[]))
         note=s['note']
         when=f'<div class="time">{E(s["time"])}</div>' if s['time'] else ''
         addr=f'<div class="addr">{E(s["addr"])}</div>' if s['addr'] else ''

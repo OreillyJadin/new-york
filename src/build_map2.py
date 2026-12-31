@@ -8,6 +8,15 @@ MACYS="Macy's Herald Square, 151 W 34th St, New York, NY 10001"
 GRAND_CENTRAL='Grand Central Terminal, 89 E 42nd St, New York, NY 10017'
 LGA_B='LaGuardia Airport Terminal B, Central Terminal Dr, Queens, NY 11371'
 NUULY='Drop off Nuuly bag at CVS (UPS Access Point)'
+DINNER='Casual dinner options'
+BILLS="Bill's Bar & Burger, 16 W 51st St, New York, NY 10019"
+OPTIONS={
+    DINNER:[
+        (BILLS, 'Burgers a block from Radio City. Confirmed Jan 1 hours: 10:30am–11pm.'),
+        ("Pig 'N' Whistle Public House, 58 W 48th St, New York, NY 10036", 'Cozy Irish pub about 3 min from Radio City. Check New Year’s Day hours before heading over.'),
+        ('Ippudo Westside, 321 W 51st St, New York, NY 10019', 'Closed on Jan 1. The ramen shop closed this location and plans to reopen at 325 W 51st St in spring 2027.'),
+    ],
+}
 # (stop key or None for plans without a fixed location, time, short label, note)
 D=[
  [
@@ -32,7 +41,7 @@ D=[
   ('New York Stock Exchange, 11 Wall St, New York, NY 10005', '', 'Wall Street walk?', ''),
   ('Canal St & Centre St, Chinatown, New York, NY 10013', '', 'Chinatown / Canal Street', 'Lunch in Chinatown: try Jin Mei Dumpling, Yi Ji Shi Mo, or Nom Wah Tea Parlor. Check New Year’s Day hours before heading over. Purse shopping along Canal Street — bring a little cash for haggling.'),
   ('Prince St & Broadway, SoHo, New York, NY 10012', '', 'SoHo shopping', 'Go straight to dinner; no hotel stop.'),
-  ("Del Frisco's Double Eagle Steakhouse, 1221 6th Ave, New York, NY 10020", '5:00pm', "Del Frisco's", 'Booked.'),
+  (BILLS, '5:00pm', DINNER, 'Pick a casual dinner before the Rockettes. The itinerary’s Citymapper links go via Bill’s Bar & Burger.'),
   ('Radio City Music Hall, 1260 6th Ave, New York, NY 10020', '7:00pm', 'Rockettes at Radio City', 'Booked.'),
   ('Saks Fifth Avenue, 611 5th Ave, New York, NY 10022', '~8:30pm', 'Saks Fifth Avenue Holiday Light Show', "Saks is between 49th and 50th streets. Shows run every 10 min from 5pm to 11pm. Best view is from Rockefeller Center’s Channel Gardens across Fifth Ave."),
  ],
@@ -90,10 +99,13 @@ def hav(a,b):
     h=math.sin((la2-la1)/2)**2+math.cos(la1)*math.cos(la2)*math.sin((lo2-lo1)/2)**2
     return 2*6371*math.asin(math.sqrt(h))
 FERRY={('NYC Ferry to St. George 🗽','St. George Ferry Terminal'):'NYC Ferry, about 20 min',('St. George Ferry Terminal','Staten Island Ferry 🗽'):'Staten Island Ferry, about 25 min, free'}
-def place_links(key,lat,lon):
+def place_details(key):
+    lat,lon=C[key]
+    name,addr=key.split(', ',1)
     apple=urlencode(dict(query=key,center=f'{lat},{lon}'),quote_via=quote)
     google=urlencode(dict(api=1,query=key),quote_via=quote)
-    return dict(apple=f'https://maps.apple.com/search?{apple}',
+    return dict(lat=lat,lon=lon,place_name=name,addr=addr,
+                apple=f'https://maps.apple.com/search?{apple}',
                 google=f'https://www.google.com/maps/search/?{google}')
 
 def citymapper_link(a,b):
@@ -112,9 +124,9 @@ for di,stops in enumerate(D):
     for i,(k,t,lbl,note) in enumerate(stops):
         s=dict(n=i+1,key=k,time=t,label=lbl,note=note,addr='',tips=HINTS.get((di,i+1),(None,[]))[1])
         if k is not None:
-            lat,lon=C[k]
-            name,addr=k.split(', ',1)
-            s.update(lat=lat,lon=lon,place_name=name,addr=addr,**place_links(k,lat,lon))
+            s.update(place_details(k))
+        if lbl in OPTIONS:
+            s['options']=[dict(note=option_note,**place_details(option_key)) for option_key,option_note in OPTIONS[lbl]]
         stops_data.append(s)
     seq=[s for s in stops_data if s['key'] is not None]
     rows=[]
@@ -204,7 +216,10 @@ function select(p){{
   var d=+p.dataset.day,ns=p.dataset.n.split(',').map(Number),day=T[d];
   var visits=day.stops.filter(function(s){{return ns.indexOf(s.n)>-1;}}),s0=visits[0];
   var h='<p class="a-section__note"><span class="dot" style="background:'+day.color+'"></span>'+esc(day.name)+' · stop '+ns.join(', ')+'</p><h3 class="a-section__title">'+esc(s0.label)+'</h3>';
-  h+='<ul>';visits.forEach(function(v){{h+='<li><strong>'+esc(v.label)+'</strong>'+(v.time?' · '+esc(v.time):'')+' (stop '+v.n+')'+(v.note?': '+esc(v.note):'')+'<br>'+esc(v.addr)+'<br><a href="'+esc(v.apple)+'" target="_blank" rel="noopener">Apple Maps</a> · <a href="'+esc(v.google)+'" target="_blank" rel="noopener">Google Maps</a>'+(v.how?'<br><span class="a-section__note">From '+esc(v.from)+': '+esc(v.how)+' · <a href="'+esc(v.citymapper)+'" target="_blank" rel="noopener">Citymapper</a></span>':'')+v.tips.map(function(t){{return '<br>'+esc(t);}}).join('')+'</li>';}});h+='</ul>';
+  function placeLinks(v){{return '<a href="'+esc(v.apple)+'" target="_blank" rel="noopener">Apple Maps</a> · <a href="'+esc(v.google)+'" target="_blank" rel="noopener">Google Maps</a>';}}
+  h+='<ul>';visits.forEach(function(v){{h+='<li><strong>'+esc(v.label)+'</strong>'+(v.time?' · '+esc(v.time):'')+' (stop '+v.n+')'+(v.note?': '+esc(v.note):'')+'<br>'+esc(v.addr)+'<br>'+placeLinks(v)+(v.how?'<br><span class="a-section__note">From '+esc(v.from)+': '+esc(v.how)+' · <a href="'+esc(v.citymapper)+'" target="_blank" rel="noopener">Citymapper</a></span>':'')+v.tips.map(function(t){{return '<br>'+esc(t);}}).join('');
+    if(v.options)h+='<ul>'+v.options.map(function(o){{return '<li><strong>'+esc(o.place_name)+'</strong> — '+esc(o.addr)+'. '+esc(o.note)+'<br>'+placeLinks(o)+'</li>';}}).join('')+'</ul>';
+    h+='</li>';}});h+='</ul>';
   info.innerHTML=h;
   svg.querySelectorAll('.pin.sel').forEach(function(x){{x.classList.remove('sel');}});p.classList.add('sel');
   document.querySelectorAll('tr.hl').forEach(function(x){{x.classList.remove('hl');}});

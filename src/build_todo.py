@@ -8,7 +8,6 @@ T=[
 ]
 DONE=[
  ('Stella 34 Trattoria', "Thu Dec 31 · 1:30pm, in Macy's"),
- ("Del Frisco's", 'Fri Jan 1 · 5:00pm'),
  ('Rockettes at Radio City', 'Fri Jan 1 · 7:00pm'),
  ('Rockefeller Rink', 'Sat Jan 2 · 9:00am'),
  ('9/11 Memorial & Museum', 'Sat Jan 2 · 11:00am'),
