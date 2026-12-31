@@ -32,10 +32,14 @@
   -73.9744941
  ],
  "Gapstow Bridge, Central Park, New York, NY 10019": [
-  40.766,
-  -73.9743
+  40.766931,
+  -73.97381
  ],
  "Macy's Herald Square, 151 W 34th St, New York, NY 10001": [
+  40.7508895,
+  -73.9892551
+ ],
+ "Stella 34 Trattoria, 151 W 34th St, New York, NY 10001": [
   40.7508895,
   -73.9892551
  ],
@@ -95,17 +99,17 @@
   40.7525226,
   -73.9924763
  ],
- "The Rink at Rockefeller Center, 600 5th Ave, New York, NY 10020": [
-  40.7576771,
-  -73.9784493
+ "The Rink at Rockefeller Center, W 49th St between Fifth and Sixth Aves, New York, NY 10020": [
+  40.75864,
+  -73.97842
  ],
  "Golden Diner, 123 Madison St, New York, NY 10002": [
   40.7124474,
   -73.9942216
  ],
- "Canal Street, New York, NY": [
-  40.7177135,
-  -73.999562
+ "Canal St & Centre St, Chinatown, New York, NY 10013": [
+  40.717892,
+  -73.999926
  ],
  "Mulberry Street (Little Italy), New York, NY": [
   40.7193001,
@@ -131,6 +135,10 @@
   40.7528064,
   -73.9771792
  ],
+ "Magnolia Bakery, Grand Central Terminal Lower Dining Concourse, 89 E 42nd St, New York, NY 10017": [
+  40.7528064,
+  -73.9771792
+ ],
  "SUMMIT One Vanderbilt, 45 E 42nd St, New York, NY 10017": [
   40.7527584,
   -73.9789619
@@ -139,7 +147,7 @@
   40.7280028,
   -74.0002252
  ],
- "St. Patrick's Cathedral, 5th Ave, New York, NY 10022": [
+ "St. Patrick's Cathedral, 5th Ave between E 50th and E 51st Sts, New York, NY 10022": [
   40.7585578,
   -73.9763641
  ],
@@ -155,7 +163,7 @@
   40.695678,
   -73.9840261
  ],
- "CVS (UPS Access Point), 218 Myrtle Ave, Brooklyn, NY 11201": [
+ "CVS Pharmacy, 218 Myrtle Ave, Brooklyn, NY 11201": [
   40.693334,
   -73.979566
  ],
@@ -179,9 +187,9 @@
   40.7027428,
   -73.9934333
  ],
- "Pebble Beach, Brooklyn Bridge Park, Brooklyn, NY 11201": [
-  40.7037,
-  -73.9893
+ "Pebble Beach, 65 Plymouth St, Brooklyn, NY 11201": [
+  40.704352,
+  -73.990571
  ],
  "Brooklyn Bridge, New York, NY": [
   40.7057498,
@@ -215,7 +223,7 @@
   40.7244848,
   -74.0015492
  ],
- "SoHo shopping, Prince St & Broadway, New York, NY 10012": [
+ "Prince St & Broadway, SoHo, New York, NY 10012": [
   40.724329,
   -73.997702
  ],
@@ -243,9 +251,9 @@
   40.7008598,
   -73.9966225
  ],
- "Abercrombie & Fitch, 720 5th Ave, New York, NY 10019": [
-  40.7624494,
-  -73.9745725
+ "Abercrombie & Fitch, 668 5th Ave, New York, NY 10103": [
+  40.76028,
+  -73.976212
  ],
  "Trump Tower, 725 5th Ave, New York, NY 10022": [
   40.762322,

@@ -66,7 +66,7 @@ def mapsvg(di,d,cap,nums):
     w=max(max(xs)-min(xs),8); hh=max(max(ys)-min(ys),8); span=max(w,hh)
     fs=span/15 if len(S)>3 else span/9; r=fs*0.62
     places={}
-    for s in S: places.setdefault(s['key'],[]).append(s)
+    for s in S: places.setdefault(P[s['n']],[]).append(s)
     def place(fs):
         r=fs*0.62
         placed=[]; pins=[]; labels=[]
@@ -177,15 +177,16 @@ for di,(d,m) in enumerate(zip(data,META)):
     items=[]; seen=set()
     for s in d['stops']:
         how=''
-        if s.get('how'):
-            how=f'<div class="how"><span class="howt">{bullets(s["how"])}</span> <a href="{E(s["apple"])}" target="_blank" rel="noopener">Apple Maps</a> · <a href="{E(s["google"])}" target="_blank" rel="noopener">Google</a> · <a class="citymapper" href="{E(s["citymapper"])}" target="_blank" rel="noopener">Citymapper</a></div>'
+        if s.get('key'):
+            hint=f'<span class="howt">{bullets(s["how"])}</span> ' if s.get('how') else ''
+            how=f'<div class="how">{hint}<span class="maplinks">{g["map_links"](s)}</span></div>'
         tip=''.join(f'<li>{bullets(x)}</li>' for x in s['tips'])
         note=s['note']
         when=f'<div class="time">{E(s["time"])}</div>' if s['time'] else ''
         addr=f'<div class="addr">{E(s["addr"])}</div>' if s['addr'] else ''
         key=s['label'] if s['label'] not in seen else f'{s["label"]}:{s["n"]}'
         seen.add(s['label'])
-        items.append(f'<li class="stop" data-n="{s["n"]}" data-min="{s["min"]}" data-name="{E(s["label"])}" data-time="{E(s["time"])}" data-how="{E(s.get("how",""))}" data-g="{E(s.get("google",""))}">{how}<div class="row"><span class="num">{s["n"]}</span><div class="body">{when}<div class="name">{E(s["label"])}</div>{f"<div class=note>{E(note)}</div>" if note else ""}{f"<ul class=tips>{tip}</ul>" if tip else ""}{addr}</div><button type="button" class="done" aria-pressed="false" data-k="stop:{di}:{E(key)}" aria-label="Mark {E(s["label"])} done">✓</button></div></li>')
+        items.append(f'<li class="stop" data-n="{s["n"]}" data-min="{s["min"]}" data-name="{E(s["label"])}" data-time="{E(s["time"])}" data-how="{E(s.get("how",""))}">{how}<div class="row"><span class="num">{s["n"]}</span><div class="body">{when}<div class="name">{E(s["label"])}</div>{f"<div class=note>{E(note)}</div>" if note else ""}{f"<ul class=tips>{tip}</ul>" if tip else ""}{addr}</div><button type="button" class="done" aria-pressed="false" data-k="stop:{di}:{E(key)}" aria-label="Mark {E(s["label"])} done">✓</button></div></li>')
     maps=''.join(mapsvg(di,d,cap,set(ns)) for cap,ns in SPLIT[di])
     nav=(f'<button type="button" class="pn" data-go="{pid-1}">← {"Book" if pid==1 else data[di-1]["name"]}</button>')+(f'<button type="button" class="pn" data-go="{pid+1}">{data[di+1]["name"]} →</button>' if di<len(data)-1 else '<span></span>')
     panels.append(f'''<section class="dpanel" role="tabpanel" id="p{pid}" aria-labelledby="t{pid}" style="--c:{col}" data-date="{DATES[di]}" hidden>

@@ -13,9 +13,9 @@ D=[
  [
   (LGA_B, '~11:00am', 'Land at LaGuardia Terminal B', 'Southwest arrives at Terminal B. Allow ~20–30 min to collect your one checked bag before heading to the Hilton.'),
   (MANHATTAN, '', 'Hilton Garden Inn Times Square South', 'Dec 31 to Jan 3.'),
-  ('Abercrombie & Fitch, 720 5th Ave, New York, NY 10019', '~12:15pm', 'Abercrombie & Fitch', 'Head here now, before lunch.'),
+  ('Abercrombie & Fitch, 668 5th Ave, New York, NY 10103', '~12:15pm', 'Abercrombie & Fitch', 'Head here now, before lunch.'),
   (MACYS, '', "Macy's windows", ''),
-  (MACYS, '1:30pm', 'Stella 34 Trattoria', "In Macy's. Booked."),
+  ('Stella 34 Trattoria, 151 W 34th St, New York, NY 10001', '1:30pm', 'Stella 34 Trattoria', "In Macy's. Booked."),
   ('Swarovski, 680 5th Ave, New York, NY 10019', '', 'Swarovski', 'Optional stop at the Fifth Avenue flagship at 54th St for the second-floor Nespresso café.'),
   ('Louis Vuitton Trunk, 737 5th Ave, New York, NY 10022', '', 'Louis Vuitton building', ''),
   ('Bergdorf Goodman, 754 5th Ave, New York, NY 10019', '', 'Bergdorf Goodman', ''),
@@ -30,20 +30,20 @@ D=[
   ('St. George Ferry Terminal, 1 Bay St, Staten Island, NY 10301', '', 'St. George Ferry Terminal', 'Transfer to the Staten Island Ferry.'),
   ('Whitehall Terminal (Staten Island Ferry), 4 South St, New York, NY 10004', '', 'Staten Island Ferry 🗽', 'Arrive at Whitehall Terminal.'),
   ('New York Stock Exchange, 11 Wall St, New York, NY 10005', '', 'Wall Street walk?', ''),
-  ('Canal Street, New York, NY', '', 'Chinatown / Canal Street', 'Lunch in Chinatown: try Jin Mei Dumpling, Yi Ji Shi Mo, or Nom Wah Tea Parlor. Check New Year’s Day hours before heading over. Purse shopping along Canal Street — bring a little cash for haggling.'),
-  ('SoHo shopping, Prince St & Broadway, New York, NY 10012', '', 'SoHo shopping', 'Go straight to dinner; no hotel stop.'),
+  ('Canal St & Centre St, Chinatown, New York, NY 10013', '', 'Chinatown / Canal Street', 'Lunch in Chinatown: try Jin Mei Dumpling, Yi Ji Shi Mo, or Nom Wah Tea Parlor. Check New Year’s Day hours before heading over. Purse shopping along Canal Street — bring a little cash for haggling.'),
+  ('Prince St & Broadway, SoHo, New York, NY 10012', '', 'SoHo shopping', 'Go straight to dinner; no hotel stop.'),
   ("Del Frisco's Double Eagle Steakhouse, 1221 6th Ave, New York, NY 10020", '5:00pm', "Del Frisco's", 'Booked.'),
   ('Radio City Music Hall, 1260 6th Ave, New York, NY 10020', '7:00pm', 'Rockettes at Radio City', 'Booked.'),
   ('Saks Fifth Avenue, 611 5th Ave, New York, NY 10022', '~8:30pm', 'Saks Fifth Avenue Holiday Light Show', "Saks is between 49th and 50th streets. Shows run every 10 min from 5pm to 11pm. Best view is from Rockefeller Center’s Channel Gardens across Fifth Ave."),
  ],
  [
   ('Liberty Bagels, 260 W 35th St, New York, NY 10001', '', 'Liberty Bagels', ''),
-  ('The Rink at Rockefeller Center, 600 5th Ave, New York, NY 10020', '9:00am', 'Rockefeller Rink', 'Booked.'),
+  ('The Rink at Rockefeller Center, W 49th St between Fifth and Sixth Aves, New York, NY 10020', '9:00am', 'Rockefeller Rink', 'Booked.'),
   ('National 9/11 Memorial & Museum, 180 Greenwich St, New York, NY 10007', '11:00am', '9/11 Memorial & Museum', 'Booked.'),
   (None, '1:30pm', 'GOF 🥞🥞', 'Reservation.'),
   ('SUMMIT One Vanderbilt, 45 E 42nd St, New York, NY 10017', '4:00pm', 'SUMMIT One Vanderbilt', 'Booked for sunset.'),
   (GRAND_CENTRAL, '', 'Grand Central Terminal', ''),
-  (GRAND_CENTRAL, '', 'Magnolia Bakery?', 'Optional stop for banana pudding or a cupcake inside Grand Central.'),
+  ('Magnolia Bakery, Grand Central Terminal Lower Dining Concourse, 89 E 42nd St, New York, NY 10017', '', 'Magnolia Bakery?', 'Optional stop for banana pudding or a cupcake inside Grand Central.'),
   ('Bryant Park Winter Village, 42nd St & 6th Ave, New York, NY 10018', '', 'Bryant Park Winter Village', 'Allow 25–40 min for the Holiday Shops and a warm drink. The shops are open through Sunday, Jan 3.'),
   (MANHATTAN, '', 'Back to the hotel', 'Grab a quick dinner to go in between.'),
   (None, '', 'Meet Jackson and Noell for drinks', ''),
@@ -53,16 +53,16 @@ D=[
  ],
  [
   (MANHATTAN, '7:30am', 'Leave Hilton Garden Inn Times Square South', 'Check out and leave bags at the bell desk before heading to Mass, or leave them in the room if the hotel confirms you can check out after coffee.'),
-  ("St. Patrick's Cathedral, 5th Ave, New York, NY 10022", '8:00am', "Mass at St. Patrick's Cathedral", 'Free public restroom next door in the Olympic Tower public atrium (645 5th Ave; enter from East 51st St).'),
+  ("St. Patrick's Cathedral, 5th Ave between E 50th and E 51st Sts, New York, NY 10022", '8:00am', "Mass at St. Patrick's Cathedral", 'Free public restroom next door in the Olympic Tower public atrium (645 5th Ave; enter from East 51st St).'),
   ('Lotte New York Palace, 455 Madison Ave, New York, NY 10022', '', 'Lotte New York Palace courtyard tree', 'Quick exterior photo stop after Mass; see the tree from Madison Ave if the courtyard is closed.'),
   ("Ralph's Coffee, 630 5th Ave, New York, NY 10111", '', "Ralph's Coffee", ''),
   (MANHATTAN, '~10:00am', 'Pick up bags at Hilton Garden Inn Times Square South', 'Pick up bags after coffee and finish checkout if needed. You’re still in Midtown, so you can go straight to Brooklyn with your bags instead of carrying them to Mass and coffee.'),
   (BROOKLYN, '', 'Drop bags at Hampton Inn Brooklyn Downtown', 'Ask the front desk to hold your bags if the room isn’t ready yet.'),
   ("Juliana's Pizza, 19 Old Fulton St, Brooklyn, NY 11201", '', "Juliana's Pizza", ''),
   ('Brooklyn Bridge Park, Brooklyn, NY 11201', '', 'Brooklyn Bridge Park', ''),
-  ('Pebble Beach, Brooklyn Bridge Park, Brooklyn, NY 11201', '~4:15pm', 'Pebble Beach', 'Arrive by about 4:15pm and stay for sunset around 4:41pm.'),
+  ('Pebble Beach, 65 Plymouth St, Brooklyn, NY 11201', '~4:15pm', 'Pebble Beach', 'Arrive by about 4:15pm and stay for sunset around 4:41pm.'),
   (BROOKLYN, '', 'Back to Hampton Inn Brooklyn Downtown', 'Walk back after sunset to check in and freshen up before taking the Nuuly bag to CVS on your way to dinner. You’re here overnight.'),
-  ('CVS (UPS Access Point), 218 Myrtle Ave, Brooklyn, NY 11201', '~6:15pm', NUULY, 'Prepaid UPS return bag. Open 8am–9pm Sunday — quick stop on the way to Fraunces Tavern.'),
+  ('CVS Pharmacy, 218 Myrtle Ave, Brooklyn, NY 11201', '~6:15pm', NUULY, 'Prepaid UPS return bag. Open 8am–9pm Sunday — quick stop on the way to Fraunces Tavern.'),
   ('Fraunces Tavern, 54 Pearl St, New York, NY 10004', '7:00pm', 'Fraunces Tavern', 'Booked.'),
  ],
  [
@@ -90,47 +90,49 @@ def hav(a,b):
     h=math.sin((la2-la1)/2)**2+math.cos(la1)*math.cos(la2)*math.sin((lo2-lo1)/2)**2
     return 2*6371*math.asin(math.sqrt(h))
 FERRY={('NYC Ferry to St. George 🗽','St. George Ferry Terminal'):'NYC Ferry, about 20 min',('St. George Ferry Terminal','Staten Island Ferry 🗽'):'Staten Island Ferry, about 25 min, free'}
-MODES={
-    ('Land at LaGuardia Terminal B','Hilton Garden Inn Times Square South'):'driving',
-    ('Hilton Garden Inn Times Square South','Abercrombie & Fitch'):'walking',
-    ('Abercrombie & Fitch',"Macy's windows"):'transit',
-    ('Stella 34 Trattoria','Swarovski'):'walking',
-    ('The Carnegie Club 🍷','Back to the hotel'):'driving',
-    ('Leave Hilton Garden Inn Times Square South',"Mass at St. Patrick's Cathedral"):'transit',
-    ('Pick up bags at Hilton Garden Inn Times Square South','Drop bags at Hampton Inn Brooklyn Downtown'):'driving',
-    (NUULY,'Fraunces Tavern'):'transit',
-    ('Leave Hampton Inn Brooklyn Downtown','Southwest bag drop at Terminal B'):'driving',
-}
-def links(a,b,mode):
+def place_links(key,lat,lon):
+    apple=urlencode(dict(query=key,center=f'{lat},{lon}'),quote_via=quote)
+    google=urlencode(dict(api=1,query=key),quote_via=quote)
+    return dict(apple=f'https://maps.apple.com/search?{apple}',
+                google=f'https://www.google.com/maps/search/?{google}')
+
+def citymapper_link(a,b):
     origin=f'{a["lat"]},{a["lon"]}'; destination=f'{b["lat"]},{b["lon"]}'
-    am={'walking':'w','transit':'r','driving':'d'}[mode]
     query=urlencode(dict(startcoord=origin,startname=a['label'],endcoord=destination,endname=b['label']),quote_via=quote)
-    return dict(apple=f'https://maps.apple.com/?saddr={origin}&daddr={destination}&dirflg={am}',
-                google=f'https://www.google.com/maps/dir/?api=1&origin={origin}&destination={destination}&travelmode={mode}',
-                citymapper=f'https://citymapper.com/directions?{query}')
+    return f'https://citymapper.com/directions?{query}'
+
+def map_links(s):
+    links=f'<a href="{html.escape(s["apple"])}" target="_blank" rel="noopener">Apple Maps</a> · <a href="{html.escape(s["google"])}" target="_blank" rel="noopener">Google Maps</a>'
+    if s.get('citymapper'):
+        links+=f' · <a href="{html.escape(s["citymapper"])}" target="_blank" rel="noopener">Citymapper</a>'
+    return links
 data=[];VB=[];svg_days=[];sections=[];pad=45
 for di,stops in enumerate(D):
     col=COL[di]; stops_data=[]
     for i,(k,t,lbl,note) in enumerate(stops):
         s=dict(n=i+1,key=k,time=t,label=lbl,note=note,addr='',tips=HINTS.get((di,i+1),(None,[]))[1])
         if k is not None:
-            s.update(lat=C[k][0],lon=C[k][1],addr=', '.join(k.split(',')[1:]).strip())
+            lat,lon=C[k]
+            name,addr=k.split(', ',1)
+            s.update(lat=lat,lon=lon,place_name=name,addr=addr,**place_links(k,lat,lon))
         stops_data.append(s)
     seq=[s for s in stops_data if s['key'] is not None]
-    legs=[]
+    rows=[]
+    if seq:
+        first=seq[0]
+        rows.append(f'<tr id="leg-{di}-{first["n"]}" data-day="{di}" data-to="{first["n"]}"><td data-numeric>{first["n"]}</td><td><strong>{html.escape(first["label"])}</strong></td><td>{first["time"]}</td><td>Start</td><td>{map_links(first)}</td></tr>')
     for i in range(len(seq)-1):
         a,b=seq[i],seq[i+1]; ca=(a['lat'],a['lon']); cb=(b['lat'],b['lon'])
         km=hav(ca,cb); walk=round(km*1.3/4.8*60)
         leg=(a['label'],b['label'])
         how=HINTS.get((di,b['n']),(None,[]))[0] or FERRY.get(leg) or ('14 min walk' if b['label']=='Bond 45' else 'Same place' if km<0.05 else f'About {max(1,walk)} min walk' if walk<=25 else f'{km*0.621:.1f} mi: subway or Uber')
-        iswalk=walk<=25 and leg not in FERRY
-        mode=MODES.get(leg,'walking' if iswalk else 'transit')
-        urls=links(a,b,mode); legs.append(dict(i=i,frm=a['n'],to=b['n'],how=how,**urls))
+        citymapper=citymapper_link(a,b)
+        rows.append(f'<tr id="leg-{di}-{b["n"]}" data-day="{di}" data-from="{a["n"]}" data-to="{b["n"]}"><td data-numeric>{a["n"]}→{b["n"]}</td><td>{html.escape(a["label"])} → <strong>{html.escape(b["label"])}</strong></td><td>{b["time"]}</td><td>{html.escape(how)}</td><td>{map_links(dict(b,citymapper=citymapper))}</td></tr>')
         if b['n']==a['n']+1 or leg==('Back to the hotel',"Frosty's!"):
-            b.update(how=how,**urls); b['from']=a['label']
+            b.update(how=how,citymapper=citymapper); b['from']=a['label']
     # unique places
     places={}
-    for s in seq: places.setdefault(s['key'],[]).append(s)
+    for s in seq: places.setdefault((s['lat'],s['lon']),[]).append(s)
     core=[(s['lat'],s['lon']) for s in seq if not (s['lat']>40.77 and s['lon']>-73.9)] or [(s['lat'],s['lon']) for s in seq]
     xs=[xy(*c)[0] for c in core]; ys=[xy(*c)[1] for c in core]
     vx,vy=min(xs)-pad,min(ys)-pad; vw,vh=max(xs)-min(xs)+2*pad,max(ys)-min(ys)+2*pad
@@ -144,11 +146,8 @@ for di,stops in enumerate(D):
         g.append(f'<g class="pin" role="button" tabindex="0" aria-label="Stop {", ".join(map(str,nums))}: {html.escape(vis[0]["label"])}" data-day="{di}" data-n="{",".join(map(str,nums))}" data-x="{x:.2f}" data-y="{y:.2f}" style="cursor:pointer"><circle cx="{x:.2f}" cy="{y:.2f}" r="5" fill="{col}" stroke="#fff" stroke-width="1.5" vector-effect="non-scaling-stroke"/><text class="num" x="{x:.2f}" y="{y:.2f}" text-anchor="middle" dominant-baseline="central" fill="#fff" font-weight="700">{nums[0]}</text><text class="lbl" x="{x:.2f}" y="{y:.2f}" fill="#0f172a" font-weight="600" stroke="#fff" stroke-linejoin="round" paint-order="stroke">{html.escape(lab)}</text></g>')
     g.append('</g>'); svg_days.append(''.join(g))
     data.append(dict(name=NAMES[di],color=col,stops=stops_data))
-    rows=''.join(f'<tr id="leg-{di}-{l["to"]}" data-day="{di}" data-from="{l["frm"]}" data-to="{l["to"]}"><td data-numeric>{l["frm"]}→{l["to"]}</td><td>{html.escape(seq[l["i"]]["label"])} → <strong>{html.escape(seq[l["i"]+1]["label"])}</strong></td><td>{seq[l["i"]+1]["time"]}</td><td>{html.escape(l["how"])}</td><td><a href="{html.escape(l["apple"])}" target="_blank" rel="noopener">Apple Maps</a> · <a href="{html.escape(l["google"])}" target="_blank" rel="noopener">Google Maps</a> · <a href="{html.escape(l["citymapper"])}" target="_blank" rel="noopener">Citymapper</a></td></tr>' for l in legs)
-    full='https://www.google.com/maps/dir/'+'/'.join(f'{s["lat"]},{s["lon"]}' for s in seq)
     sections.append(f'''<section class="a-section" id="day-{di}"><h2 class="a-section__title"><span style="display:inline-block;width:12px;height:12px;border-radius:50%;background:{col};margin-right:8px"></span>{NAMES[di]} · {TITLES[di]}</h2>
-<p class="a-section__note"><a href="{full}" target="_blank" rel="noopener">Open the mapped stops as one route in Google Maps</a></p>
-<div class="a-table-scroll"><table class="a-table"><caption class="a-visually-hidden">{NAMES[di]} legs</caption><thead><tr><th scope="col" data-numeric>Leg</th><th scope="col">From → to</th><th scope="col">Arrive</th><th scope="col">How</th><th scope="col">Live directions</th></tr></thead><tbody>{rows}</tbody></table></div></section>''')
+<div class="a-table-scroll"><table class="a-table"><caption class="a-visually-hidden">{NAMES[di]} mapped stops</caption><thead><tr><th scope="col" data-numeric>Stop</th><th scope="col">From → to</th><th scope="col">Arrive</th><th scope="col">How</th><th scope="col">Place &amp; directions</th></tr></thead><tbody>{"".join(rows)}</tbody></table></div></section>''')
 xs,ys=zip(*(xy(s['lat'],s['lon']) for day in data for s in day['stops'] if s['key'] is not None))
 x0=min(xs)-pad;y0=min(ys)-pad;x1=max(xs)+pad;y1=max(ys)+pad
 side=max(x1-x0,(y1-y0)*1.2);x0-=(side-(x1-x0))/2;hh=side/1.2;y0-=(hh-(y1-y0))/2
@@ -205,9 +204,7 @@ function select(p){{
   var d=+p.dataset.day,ns=p.dataset.n.split(',').map(Number),day=T[d];
   var visits=day.stops.filter(function(s){{return ns.indexOf(s.n)>-1;}}),s0=visits[0];
   var h='<p class="a-section__note"><span class="dot" style="background:'+day.color+'"></span>'+esc(day.name)+' · stop '+ns.join(', ')+'</p><h3 class="a-section__title">'+esc(s0.label)+'</h3>';
-  if(s0.addr)h+='<p>'+esc(s0.addr)+'</p>';
-  h+='<ul>';visits.forEach(function(v){{h+='<li><strong>'+esc(v.label)+'</strong>'+(v.time?' · '+esc(v.time):'')+' (stop '+v.n+')'+(v.note?': '+esc(v.note):'')+(v.how?'<br><span class="a-section__note">From '+esc(v.from)+': '+esc(v.how)+' · <a href="'+esc(v.apple)+'" target="_blank" rel="noopener">Apple Maps</a> · <a href="'+esc(v.google)+'" target="_blank" rel="noopener">Google Maps</a> · <a href="'+esc(v.citymapper)+'" target="_blank" rel="noopener">Citymapper</a></span>':'')+v.tips.map(function(t){{return '<br>'+esc(t);}}).join('')+'</li>';}});h+='</ul>';
-  h+='<p><a href="https://maps.apple.com/?q='+encodeURIComponent(s0.label)+'&ll='+s0.lat+','+s0.lon+'" target="_blank" rel="noopener">Open this place in Apple Maps</a> · <a href="https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(s0.key)+'" target="_blank" rel="noopener">Google Maps</a></p>';
+  h+='<ul>';visits.forEach(function(v){{h+='<li><strong>'+esc(v.label)+'</strong>'+(v.time?' · '+esc(v.time):'')+' (stop '+v.n+')'+(v.note?': '+esc(v.note):'')+'<br>'+esc(v.addr)+'<br><a href="'+esc(v.apple)+'" target="_blank" rel="noopener">Apple Maps</a> · <a href="'+esc(v.google)+'" target="_blank" rel="noopener">Google Maps</a>'+(v.how?'<br><span class="a-section__note">From '+esc(v.from)+': '+esc(v.how)+' · <a href="'+esc(v.citymapper)+'" target="_blank" rel="noopener">Citymapper</a></span>':'')+v.tips.map(function(t){{return '<br>'+esc(t);}}).join('')+'</li>';}});h+='</ul>';
   info.innerHTML=h;
   svg.querySelectorAll('.pin.sel').forEach(function(x){{x.classList.remove('sel');}});p.classList.add('sel');
   document.querySelectorAll('tr.hl').forEach(function(x){{x.classList.remove('hl');}});

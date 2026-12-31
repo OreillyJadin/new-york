@@ -13,12 +13,18 @@ out=[
 out.extend(f'- {name}: {dates}' for name,dates in booking['HOTELS'])
 for day,title in zip(data,TITLES):
     out.extend(['',f'## {day["name"]} · {title}','',
-                '| Time | Stop | Address | Directions | Notes |',
+                '| Time | Stop | Address | Place & directions | Notes |',
                 '| --- | --- | --- | --- | --- |'])
     for s in day['stops']:
-        directions=f'[{s["how"]}]({s["google"]}) · [Citymapper]({s["citymapper"]})' if s.get('google') else ''
+        links=[]
+        if s.get('how'):
+            links.append(s['how'])
+        if s.get('key'):
+            links.extend([f'[Apple Maps]({s["apple"]})',f'[Google Maps]({s["google"]})'])
+        if s.get('citymapper'):
+            links.append(f'[Citymapper]({s["citymapper"]})')
         notes=' '.join(filter(None,[s['note'],*s['tips']]))
-        out.append(f'| {s["time"]} | {s["label"]} | {s["addr"]} | {directions} | {notes} |')
+        out.append(f'| {s["time"]} | {s["label"]} | {s["addr"]} | {" · ".join(links)} | {notes} |')
 out.extend(['','## Booked and reserved',''])
 out.extend(f'- {name}: {details}' for name,details in booking['DONE'])
 open('nyc-trip-brief-for-claude.md','w').write('\n'.join(out)+'\n')
