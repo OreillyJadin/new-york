@@ -15,9 +15,9 @@ D=[
   (MANHATTAN, '', 'Hilton Garden Inn Times Square South', 'Dec 31 to Jan 3.'),
   (MACYS, '', "Macy's windows", ''),
   (MACYS, '1:30pm', 'Stella 34 Trattoria', "In Macy's. Booked."),
-  ('Louis Vuitton Trunk, 737 5th Ave, New York, NY 10022', '', 'Louis Vuitton building', ''),
-  ('Abercrombie & Fitch, 720 5th Ave, New York, NY 10019', '', 'Abercrombie & Fitch', ''),
   ('Swarovski, 680 5th Ave, New York, NY 10019', '', 'Swarovski', 'Head to the second-floor Nespresso café for free coffee.'),
+  ('Abercrombie & Fitch, 720 5th Ave, New York, NY 10019', '', 'Abercrombie & Fitch', ''),
+  ('Louis Vuitton Trunk, 737 5th Ave, New York, NY 10022', '', 'Louis Vuitton building', ''),
   ('Bergdorf Goodman, 754 5th Ave, New York, NY 10019', '', 'Bergdorf Goodman', ''),
   ('The Plaza, 768 5th Ave, New York, NY 10019', '', 'The Plaza', ''),
   ('Gapstow Bridge, Central Park, New York, NY 10019', '', 'Gapstow Bridge & The Pond', 'See the stone bridge from Home Alone 2 just inside Central Park by The Plaza.'),
@@ -92,6 +92,7 @@ def hav(a,b):
 FERRY={('NYC Ferry to St. George 🗽','St. George Ferry Terminal'):'NYC Ferry, about 20 min',('St. George Ferry Terminal','Staten Island Ferry 🗽'):'Staten Island Ferry, about 25 min, free'}
 MODES={
     ('Land at LaGuardia Terminal B','Hilton Garden Inn Times Square South'):'driving',
+    ('Stella 34 Trattoria','Swarovski'):'walking',
     ('The Carnegie Club 🍷','Back to the hotel'):'driving',
     ('Leave Hilton Garden Inn Times Square South',"Mass at St. Patrick's Cathedral"):'transit',
     ('Pick up bags at Hilton Garden Inn Times Square South','Drop bags at Hampton Inn Brooklyn Downtown'):'driving',
@@ -119,9 +120,8 @@ for di,stops in enumerate(D):
         a,b=seq[i],seq[i+1]; ca=(a['lat'],a['lon']); cb=(b['lat'],b['lon'])
         km=hav(ca,cb); walk=round(km*1.3/4.8*60)
         leg=(a['label'],b['label'])
-        fifth_ave=leg==('Stella 34 Trattoria','Louis Vuitton building')
-        how=HINTS.get((di,b['n']),(None,[]))[0] or FERRY.get(leg) or ('About 30 min walk via Fifth Avenue' if fifth_ave else '14 min walk' if b['label']=='Bond 45' else 'Same place' if km<0.05 else f'About {max(1,walk)} min walk' if walk<=25 else f'{km*0.621:.1f} mi: subway or Uber')
-        iswalk=(walk<=25 or fifth_ave) and leg not in FERRY
+        how=HINTS.get((di,b['n']),(None,[]))[0] or FERRY.get(leg) or ('14 min walk' if b['label']=='Bond 45' else 'Same place' if km<0.05 else f'About {max(1,walk)} min walk' if walk<=25 else f'{km*0.621:.1f} mi: subway or Uber')
+        iswalk=walk<=25 and leg not in FERRY
         mode=MODES.get(leg,'walking' if iswalk else 'transit')
         urls=links(a,b,mode); legs.append(dict(i=i,frm=a['n'],to=b['n'],how=how,**urls))
         if b['n']==a['n']+1 or leg==('Back to the hotel',"Frosty's!"):
