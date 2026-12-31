@@ -24,12 +24,14 @@ H={
  (3, 7):('From the Hampton: walk ~15 min or take a short Uber (~5 min) to Juliana’s in DUMBO.',
           ['Easiest: skip the bridge walk. After pizza, get the bridge views from Brooklyn Bridge Park and Pebble Beach. If the weather’s nice, you can still walk partway onto the bridge from Brooklyn.']),
  (3, 9):(None, ['Scenic option if you’re going straight to Fraunces: take NYC Ferry from DUMBO/Fulton Ferry to Pier 11/Wall St (~10 min plus the wait). It goes under the bridge. Check departures and buy your ticket in the app.']),
- (3, 11):('Leave the Hampton around 6:30pm. Take A/C from Jay St–MetroTech toward Manhattan to Fulton St, then walk ~8 min. Or take a taxi or Uber.', []),
+ (3, 11):('About 4 min walk from the Hampton Inn.', []),
+ (3, 12):('Walk ~10 min to Jay St–MetroTech for the A/C toward Manhattan to Fulton St, then walk ~8 min. Or take a taxi or Uber (~15–20 min).', []),
  (4, 2):('Take UberXL or an SUV/minivan cab to Southwest departures at LaGuardia Terminal B. Allow ~25–45 min via the BQE, depending on Monday morning traffic.', []),
 }
 SHORT={
  'Hilton Garden Inn Times Square South': 'Hotel',
  'Back to Hampton Inn Brooklyn Downtown': 'Hotel',
+ 'Drop off Nuuly bag at CVS (UPS Access Point)': 'CVS / UPS',
  'Land at LaGuardia Terminal B': 'LGA Terminal B',
  "Macy's windows": "Macy's",
  'Stella 34 Trattoria': 'Stella 34',
@@ -59,6 +61,6 @@ SPLIT={
  0:[('Midtown and Fifth Avenue', range(2, 13))],
  1:[('Ferries, Chinatown and SoHo', range(2, 8)), ('Dinner, the Rockettes and Saks', [8, 9, 10])],
  2:[('Midtown', [1, 2, 5, 6, 7, 8, 9, 11, 12, 13]), ('Lower Manhattan', [3])],
- 3:[('Midtown morning', range(1, 6)), ('Hilton to Brooklyn and Lower Manhattan', range(5, 12))],
+ 3:[('Midtown morning', range(1, 6)), ('Hilton to Brooklyn and Lower Manhattan', range(5, 13))],
  4:[('Brooklyn to LaGuardia', range(1, 4))],
 }

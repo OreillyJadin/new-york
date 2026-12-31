@@ -18,7 +18,7 @@ META=[
       wear="Pants or tights for Summit's mirrored floors (no short skirts, no stilettos). Business casual for the Carnegie Club (check its dress code).",
       sticker='Skate · Sunset · Drinks'),
  dict(eyebrow='Brooklyn',long='Sunday, January 3',hotel='Hampton Inn Brooklyn Downtown',art='bk',
-      lead="Leave the Hilton at 7:30am for Mass, then see the Palace courtyard tree and get Ralph’s Coffee. Pick up your bags at the Hilton and take them straight to the Hampton Inn. Explore DUMBO and watch sunset at Pebble Beach before your 7:00pm Fraunces Tavern reservation.",
+      lead="Leave the Hilton at 7:30am for Mass, then see the Palace courtyard tree and get Ralph’s Coffee. Pick up your bags at the Hilton and take them straight to the Hampton Inn. Watch sunset at Pebble Beach, freshen up at the Hampton Inn, then drop off the Nuuly bag at CVS on your way to the 7:00pm Fraunces Tavern reservation.",
       wear='Comfortable shoes and warm layers for the waterfront. Bring a hat if you take the ferry or walk onto the bridge.',
       sticker='Brooklyn day'),
  dict(eyebrow='Heading home',long='Monday, January 4',hotel='Home',art='fly',

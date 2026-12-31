@@ -6,6 +6,7 @@ BROOKLYN='Hampton Inn Brooklyn Downtown, 125 Flatbush Ave Ext, Brooklyn, NY 1120
 MACYS="Macy's Herald Square, 151 W 34th St, New York, NY 10001"
 GRAND_CENTRAL='Grand Central Terminal, 89 E 42nd St, New York, NY 10017'
 LGA_B='LaGuardia Airport Terminal B, Central Terminal Dr, Queens, NY 11371'
+NUULY='Drop off Nuuly bag at CVS (UPS Access Point)'
 # (stop key or None for plans without a fixed location, time, short label, note)
 D=[
  [
@@ -59,7 +60,8 @@ D=[
   ("Juliana's Pizza, 19 Old Fulton St, Brooklyn, NY 11201", '', "Juliana's Pizza", ''),
   ('Brooklyn Bridge Park, Brooklyn, NY 11201', '', 'Brooklyn Bridge Park', ''),
   ('Pebble Beach, Brooklyn Bridge Park, Brooklyn, NY 11201', '~4:15pm', 'Pebble Beach', 'Arrive by about 4:15pm and stay for sunset around 4:41pm.'),
-  (BROOKLYN, '', 'Back to Hampton Inn Brooklyn Downtown', 'Walk back after sunset to check in and freshen up before leaving around 6:30pm for your 7:00pm Fraunces Tavern reservation. You’re here overnight.'),
+  (BROOKLYN, '', 'Back to Hampton Inn Brooklyn Downtown', 'Walk back after sunset to check in and freshen up before taking the Nuuly bag to CVS on your way to dinner. You’re here overnight.'),
+  ('CVS (UPS Access Point), 218 Myrtle Ave, Brooklyn, NY 11201', '~6:15pm', NUULY, 'Prepaid UPS return bag. Open 8am–9pm Sunday — quick stop on the way to Fraunces Tavern.'),
   ('Fraunces Tavern, 54 Pearl St, New York, NY 10004', '7:00pm', 'Fraunces Tavern', 'Booked.'),
  ],
  [
@@ -92,6 +94,7 @@ MODES={
     ('The Carnegie Club 🍷','Back to the hotel'):'driving',
     ('Leave Hilton Garden Inn Times Square South',"Mass at St. Patrick's Cathedral"):'transit',
     ('Pick up bags at Hilton Garden Inn Times Square South','Drop bags at Hampton Inn Brooklyn Downtown'):'driving',
+    (NUULY,'Fraunces Tavern'):'transit',
     ('Leave Hampton Inn Brooklyn Downtown','Southwest bag drop at Terminal B'):'driving',
 }
 def links(ca,cb,mode):
