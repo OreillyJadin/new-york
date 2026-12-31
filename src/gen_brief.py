@@ -16,7 +16,7 @@ for day,title in zip(data,TITLES):
                 '| Time | Stop | Address | Directions | Notes |',
                 '| --- | --- | --- | --- | --- |'])
     for s in day['stops']:
-        directions=f'[{s["how"]}]({s["google"]})' if s.get('google') else ''
+        directions=f'[{s["how"]}]({s["google"]}) · [Citymapper]({s["citymapper"]})' if s.get('google') else ''
         notes=' '.join(filter(None,[s['note'],*s['tips']]))
         out.append(f'| {s["time"]} | {s["label"]} | {s["addr"]} | {directions} | {notes} |')
 out.extend(['','## Booked and reserved',''])

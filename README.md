@@ -17,4 +17,4 @@ The pages are generated from `src/`. Data lives in `src/build_map2.py` (stops), 
     python3 build_days.py        # writes days-body.html
     python3 gen_brief.py         # writes nyc-trip-brief-for-claude.md
 
-`days-body.html` is then compiled into a standalone page with the Devin interactive-artifact compiler and copied to `index.html`. Each page is a single self-contained file with no outside requests, apart from the Apple and Google Maps links you tap yourself.
+`days-body.html` is then compiled into a standalone page with the Devin interactive-artifact compiler and copied to `index.html`. Each page is a single self-contained file with no outside requests, apart from the Apple Maps, Google Maps, and Citymapper links you tap yourself.

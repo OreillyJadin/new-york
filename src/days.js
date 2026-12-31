@@ -28,7 +28,7 @@ function live(){var n=nyNow(),tm=document.getElementById('tripmode');days.forEac
  for(var i=stops.indexOf(now)+1;i<stops.length;i++){var li=stops[i];if(!st[li.querySelector('.done').dataset.k]){next=li;break;}}
  var box=p.querySelector('.live'),h='<div class="lrow">';
  if(now){now.classList.add('is-now');p.querySelectorAll('.dpin[data-n="'+now.dataset.n+'"]').forEach(function(g){g.classList.add('is-now');});h+='<div><div class="lk">Now</div><div class="lv">'+esc(now.dataset.time)+' · '+esc(now.dataset.name)+'</div></div>';}
- if(next){h+='<div><div class="lk">Up next</div><div class="lv">'+(next.dataset.time?esc(next.dataset.time)+' · ':'')+esc(next.dataset.name)+'</div><div>'+esc(next.dataset.how)+(next.dataset.g?' · <a href="'+esc(next.dataset.g)+'" target="_blank" rel="noopener">Directions</a>':'')+'</div></div>';}
+ if(next){var cm=next.querySelector('.citymapper');h+='<div><div class="lk">Up next</div><div class="lv">'+(next.dataset.time?esc(next.dataset.time)+' · ':'')+esc(next.dataset.name)+'</div><div>'+esc(next.dataset.how)+(next.dataset.g?' · <a href="'+esc(next.dataset.g)+'" target="_blank" rel="noopener">Directions</a>':'')+(cm?' · '+cm.outerHTML:'')+'</div></div>';}
  else h+='<div><div class="lk">Up next</div><div class="lv">That\u2019s the day. Sweet dreams.</div></div>';
  h+='</div><button type="button" class="jump">Jump to now</button>';box.innerHTML=h;box.hidden=false;
  box.querySelector('.jump').addEventListener('click',function(){var t=p.querySelector('.stop.is-now')||next;if(t)t.scrollIntoView({behavior:'smooth',block:'center'});});

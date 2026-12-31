@@ -178,7 +178,7 @@ for di,(d,m) in enumerate(zip(data,META)):
     for s in d['stops']:
         how=''
         if s.get('how'):
-            how=f'<div class="how"><span class="howt">{bullets(s["how"])}</span> <a href="{E(s["apple"])}" target="_blank" rel="noopener">Apple Maps</a> · <a href="{E(s["google"])}" target="_blank" rel="noopener">Google</a></div>'
+            how=f'<div class="how"><span class="howt">{bullets(s["how"])}</span> <a href="{E(s["apple"])}" target="_blank" rel="noopener">Apple Maps</a> · <a href="{E(s["google"])}" target="_blank" rel="noopener">Google</a> · <a class="citymapper" href="{E(s["citymapper"])}" target="_blank" rel="noopener">Citymapper</a></div>'
         tip=''.join(f'<li>{bullets(x)}</li>' for x in s['tips'])
         note=s['note']
         when=f'<div class="time">{E(s["time"])}</div>' if s['time'] else ''
