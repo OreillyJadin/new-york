@@ -6,7 +6,7 @@ COL=['#1d3a8a','#d6336c','#2f7d4f','#c2410c','#57534e']
 DATES=['2026-12-31','2027-01-01','2027-01-02','2027-01-03','2027-01-04']
 META=[
  dict(eyebrow="New Year's Eve",long='Thursday, December 31',hotel='Hilton Garden Inn Times Square South',art='nye',
-      lead="Land at Terminal B around 11am and allow 20–30 min for one checked bag. Ask the taxi dispatcher for an SUV/minivan cab to the Hilton. After Macy's windows and lunch at Stella 34, head north on Fifth Avenue: Swarovski, Abercrombie & Fitch, Louis Vuitton, Bergdorf Goodman, then The Plaza and Gapstow Bridge. Be back at the hotel by 4:30pm to change for Bond 45.",
+      lead="Land at Terminal B around 11am and allow 20–30 min for one checked bag. Ask the taxi dispatcher for an SUV/minivan cab to the Hilton. Head to Abercrombie & Fitch around 12:15pm, then go south to Macy’s windows and 1:30pm lunch at Stella 34. After lunch, head north to Swarovski if you want, then Louis Vuitton, Bergdorf Goodman, The Plaza, and Gapstow Bridge. Be back at the hotel by 4:30pm to change for Bond 45.",
       wear='Warm coat and walking shoes by day. Festive cocktail wear for Bond 45, plus a coat you can check.',
       sticker='Midnight toast'),
  dict(eyebrow='Your birthday',long='Friday, January 1',hotel='Hilton Garden Inn Times Square South',art='bday',
