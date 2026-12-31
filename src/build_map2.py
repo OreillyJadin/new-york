@@ -113,11 +113,40 @@ def citymapper_link(a,b):
     query=urlencode(dict(startcoord=origin,startname=a['label'],endcoord=destination,endname=b['label']),quote_via=quote)
     return f'https://citymapper.com/directions?{query}'
 
-def map_links(s):
-    links=f'<a href="{html.escape(s["apple"])}" target="_blank" rel="noopener">Apple Maps</a> · <a href="{html.escape(s["google"])}" target="_blank" rel="noopener">Google Maps</a>'
-    if s.get('citymapper'):
-        links+=f' · <a href="{html.escape(s["citymapper"])}" target="_blank" rel="noopener">Citymapper</a>'
-    return links
+def provider_link(provider, label, url):
+    return f'<a class="provider-link {provider}" href="{html.escape(url)}" target="_blank" rel="noopener">{label}</a>'
+
+def place_map_links(s):
+    if not s.get('apple'):
+        return ''
+    links=provider_link('apple','Apple Maps',s['apple'])+provider_link('google','Google Maps',s['google'])
+    return f'<div class="place-actions" role="group" aria-label="Open in maps"><span class="action-label">Open in maps</span><div class="provider-links">{links}</div></div>'
+
+def travel_actions(hint, citymapper):
+    if not hint:
+        return ''
+    link=provider_link('citymapper','Citymapper',citymapper) if citymapper else ''
+    return f'<div class="travel-actions" role="group" aria-label="Getting there"><span class="action-label">Getting there</span><span class="travel-hint">{hint}</span>{link}</div>'
+
+def alternate_places(s):
+    options=s.get('options')
+    if not options:
+        return ''
+    items=''.join(
+        f'<li class="alternate-place"><strong class="alternate-name">{html.escape(o["place_name"])}</strong>'
+        f'<div class="place-address">{html.escape(o["addr"])}</div><p class="alternate-note">{html.escape(o["note"])}</p>'
+        f'{place_map_links(o)}</li>' for o in options)
+    return f'<section class="alternate-places" aria-label="Alternate places"><p class="alternate-heading">Alternate places</p><ul class="alternate-list">{items}</ul></section>'
+
+def route_stop(di, s, previous=None, how='', citymapper=None):
+    time=f' · {html.escape(s["time"])}' if s['time'] else ''
+    hint=f'From {html.escape(previous["label"])}: {html.escape(how)}' if previous else ''
+    tips=''.join(f'<li>{html.escape(t)}</li>' for t in s['tips'])
+    return (f'<li class="route-stop" id="leg-{di}-{s["n"]}"><div class="route-meta">Stop {s["n"]}{time}</div>'
+            f'<h3 class="route-name">{html.escape(s["label"])}</h3><div class="place-address">{html.escape(s["addr"])}</div>'
+            + (f'<p class="route-note">{html.escape(s["note"])}</p>' if s['note'] else '')
+            + (f'<ul class="route-tips">{tips}</ul>' if tips else '')
+            + place_map_links(s)+travel_actions(hint,citymapper)+alternate_places(s)+'</li>')
 data=[];VB=[];svg_days=[];sections=[];pad=45
 for di,stops in enumerate(D):
     col=COL[di]; stops_data=[]
@@ -129,17 +158,14 @@ for di,stops in enumerate(D):
             s['options']=[dict(note=option_note,**place_details(option_key)) for option_key,option_note in OPTIONS[lbl]]
         stops_data.append(s)
     seq=[s for s in stops_data if s['key'] is not None]
-    rows=[]
-    if seq:
-        first=seq[0]
-        rows.append(f'<tr id="leg-{di}-{first["n"]}" data-day="{di}" data-to="{first["n"]}"><td data-numeric>{first["n"]}</td><td><strong>{html.escape(first["label"])}</strong></td><td>{first["time"]}</td><td>Start</td><td>{map_links(first)}</td></tr>')
+    cards=[route_stop(di,seq[0])] if seq else []
     for i in range(len(seq)-1):
         a,b=seq[i],seq[i+1]; ca=(a['lat'],a['lon']); cb=(b['lat'],b['lon'])
         km=hav(ca,cb); walk=round(km*1.3/4.8*60)
         leg=(a['label'],b['label'])
         how=HINTS.get((di,b['n']),(None,[]))[0] or FERRY.get(leg) or ('14 min walk' if b['label']=='Bond 45' else 'Same place' if km<0.05 else f'About {max(1,walk)} min walk' if walk<=25 else f'{km*0.621:.1f} mi: subway or Uber')
         citymapper=citymapper_link(a,b)
-        rows.append(f'<tr id="leg-{di}-{b["n"]}" data-day="{di}" data-from="{a["n"]}" data-to="{b["n"]}"><td data-numeric>{a["n"]}→{b["n"]}</td><td>{html.escape(a["label"])} → <strong>{html.escape(b["label"])}</strong></td><td>{b["time"]}</td><td>{html.escape(how)}</td><td>{map_links(dict(b,citymapper=citymapper))}</td></tr>')
+        cards.append(route_stop(di,b,a,how,citymapper))
         if b['n']==a['n']+1 or leg==('Back to the hotel',"Frosty's!"):
             b.update(how=how,citymapper=citymapper); b['from']=a['label']
     # unique places
@@ -159,7 +185,7 @@ for di,stops in enumerate(D):
     g.append('</g>'); svg_days.append(''.join(g))
     data.append(dict(name=NAMES[di],color=col,stops=stops_data))
     sections.append(f'''<section class="a-section" id="day-{di}"><h2 class="a-section__title"><span style="display:inline-block;width:12px;height:12px;border-radius:50%;background:{col};margin-right:8px"></span>{NAMES[di]} · {TITLES[di]}</h2>
-<div class="a-table-scroll"><table class="a-table"><caption class="a-visually-hidden">{NAMES[di]} mapped stops</caption><thead><tr><th scope="col" data-numeric>Stop</th><th scope="col">From → to</th><th scope="col">Arrive</th><th scope="col">How</th><th scope="col">Place &amp; directions</th></tr></thead><tbody>{"".join(rows)}</tbody></table></div></section>''')
+<ol class="route-stops" aria-label="{NAMES[di]} mapped stops">{"".join(cards)}</ol></section>''')
 xs,ys=zip(*(xy(s['lat'],s['lon']) for day in data for s in day['stops'] if s['key'] is not None))
 x0=min(xs)-pad;y0=min(ys)-pad;x1=max(xs)+pad;y1=max(ys)+pad
 side=max(x1-x0,(y1-y0)*1.2);x0-=(side-(x1-x0))/2;hh=side/1.2;y0-=(hh-(y1-y0))/2
@@ -214,16 +240,17 @@ function show(d){{
 }}
 function select(p){{
   var d=+p.dataset.day,ns=p.dataset.n.split(',').map(Number),day=T[d];
-  var visits=day.stops.filter(function(s){{return ns.indexOf(s.n)>-1;}}),s0=visits[0];
-  var h='<p class="a-section__note"><span class="dot" style="background:'+day.color+'"></span>'+esc(day.name)+' · stop '+ns.join(', ')+'</p><h3 class="a-section__title">'+esc(s0.label)+'</h3>';
-  function placeLinks(v){{return '<a href="'+esc(v.apple)+'" target="_blank" rel="noopener">Apple Maps</a> · <a href="'+esc(v.google)+'" target="_blank" rel="noopener">Google Maps</a>';}}
-  h+='<ul>';visits.forEach(function(v){{h+='<li><strong>'+esc(v.label)+'</strong>'+(v.time?' · '+esc(v.time):'')+' (stop '+v.n+')'+(v.note?': '+esc(v.note):'')+'<br>'+esc(v.addr)+'<br>'+placeLinks(v)+(v.how?'<br><span class="a-section__note">From '+esc(v.from)+': '+esc(v.how)+' · <a href="'+esc(v.citymapper)+'" target="_blank" rel="noopener">Citymapper</a></span>':'')+v.tips.map(function(t){{return '<br>'+esc(t);}}).join('');
-    if(v.options)h+='<ul>'+v.options.map(function(o){{return '<li><strong>'+esc(o.place_name)+'</strong> — '+esc(o.addr)+'. '+esc(o.note)+'<br>'+placeLinks(o)+'</li>';}}).join('')+'</ul>';
-    h+='</li>';}});h+='</ul>';
-  info.innerHTML=h;
+  info.innerHTML='<p class="a-section__note"><span class="dot" style="background:'+day.color+'"></span>'+esc(day.name)+'</p><ol class="route-stops" aria-label="Selected stops"></ol>';
+  var selected=info.querySelector('.route-stops');
+  document.querySelectorAll('.route-stop.hl').forEach(function(x){{x.classList.remove('hl');}});
+  day.stops.filter(function(s){{return ns.indexOf(s.n)>-1;}}).forEach(function(v){{
+    var card=document.getElementById('leg-'+d+'-'+v.n),copy=card.cloneNode(true);
+    copy.removeAttribute('id');
+    if(!v.how){{var travel=copy.querySelector('.travel-actions');if(travel)travel.remove();}}
+    selected.appendChild(copy);
+    card.classList.add('hl');
+  }});
   svg.querySelectorAll('.pin.sel').forEach(function(x){{x.classList.remove('sel');}});p.classList.add('sel');
-  document.querySelectorAll('tr.hl').forEach(function(x){{x.classList.remove('hl');}});
-  ns.forEach(function(n){{var r=document.getElementById('leg-'+d+'-'+n);if(r)r.classList.add('hl');}});
   if(cur==='all')show(String(d));
 }}
 btns.forEach(function(b){{b.addEventListener('click',function(){{show(b.dataset.day);}});}});
@@ -264,8 +291,16 @@ show('0');
 .pin:focus{{outline:none}} .pin:focus circle,.pin.sel circle{{stroke:#0f172a;stroke-width:3}}
 .tiles{{filter:saturate(.75)}} .tiles image{{pointer-events:none}} .has-tiles .nb,.has-tiles .big{{display:none}} .mapattr{{font-size:10px;opacity:.6;padding:2px 8px 4px;text-align:right}}
 @media (prefers-color-scheme:dark){{.tiles{{filter:invert(1) hue-rotate(180deg) brightness(.85)}}}}
-.stopinfo{{margin-top:12px}} .stopinfo ul{{margin:8px 0;padding-left:18px}}
-tr.hl td{{background:rgba(250,204,21,.25)}}
-</style>'''
+.route-stops{{--place-line:rgb(var(--border-secondary));--place-card:rgb(var(--bg-elevated));--place-alt:rgb(var(--bg-wash));--place-muted:rgb(var(--text-secondary));display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;list-style:none;margin:0;padding:0}}
+@media (max-width:640px){{.route-stops{{grid-template-columns:1fr}}}}
+.route-stop{{border:1px solid var(--place-line);border-radius:14px;background:var(--place-card);padding:14px;min-width:0}}
+.route-stop.hl{{box-shadow:inset 0 0 0 2px #ca8a04}}
+.route-meta{{color:var(--place-muted);font-size:12px;font-weight:700}}
+.route-name{{margin:3px 0;font-size:18px;line-height:1.25}}
+.route-note,.route-tips{{font-size:14px;margin:6px 0 0}}
+.route-tips{{padding-left:18px}}
+.stopinfo{{margin-top:12px}}
+.stopinfo .route-stops{{grid-template-columns:1fr;margin-top:8px}}
+</style><style>'''+open('map-links.css').read()+'</style>'
 open('map-body.html','w').write(body)
 print('ok',len(body),VB)

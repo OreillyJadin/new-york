@@ -176,18 +176,14 @@ for di,(d,m) in enumerate(zip(data,META)):
     tabs.append(f'<button type="button" role="tab" id="t{pid}" aria-controls="p{pid}" aria-selected="false" tabindex="-1" style="--c:{col}"><span class="tday">{E(d["name"].split(" ",1)[0])}</span><span class="tdate">{E(d["name"].split(" ",1)[1])}</span></button>')
     items=[]; seen=set()
     for s in d['stops']:
-        how=''
-        if s.get('key'):
-            hint=f'<span class="howt">{bullets(s["how"])}</span> ' if s.get('how') else ''
-            how=f'<div class="how">{hint}<span class="maplinks">{g["map_links"](s)}</span></div>'
+        travel=g['travel_actions'](bullets(s.get('how','')),s.get('citymapper'))
         tip=''.join(f'<li>{bullets(x)}</li>' for x in s['tips'])
-        tip+=''.join(f'<li><strong>{E(o["place_name"])}</strong> — {E(o["addr"])}. {E(o["note"])}<br>{g["map_links"](o)}</li>' for o in s.get('options',[]))
         note=s['note']
         when=f'<div class="time">{E(s["time"])}</div>' if s['time'] else ''
-        addr=f'<div class="addr">{E(s["addr"])}</div>' if s['addr'] else ''
+        addr=f'<div class="place-address">{E(s["addr"])}</div>' if s['addr'] else ''
         key=s['label'] if s['label'] not in seen else f'{s["label"]}:{s["n"]}'
         seen.add(s['label'])
-        items.append(f'<li class="stop" data-n="{s["n"]}" data-min="{s["min"]}" data-name="{E(s["label"])}" data-time="{E(s["time"])}" data-how="{E(s.get("how",""))}">{how}<div class="row"><span class="num">{s["n"]}</span><div class="body">{when}<div class="name">{E(s["label"])}</div>{f"<div class=note>{E(note)}</div>" if note else ""}{f"<ul class=tips>{tip}</ul>" if tip else ""}{addr}</div><button type="button" class="done" aria-pressed="false" data-k="stop:{di}:{E(key)}" aria-label="Mark {E(s["label"])} done">✓</button></div></li>')
+        items.append(f'<li class="stop" data-n="{s["n"]}" data-min="{s["min"]}" data-name="{E(s["label"])}" data-time="{E(s["time"])}"><div class="row"><span class="num">{s["n"]}</span><div class="body">{when}<div class="name">{E(s["label"])}</div>{addr}{f"<div class=note>{E(note)}</div>" if note else ""}{f"<ul class=tips>{tip}</ul>" if tip else ""}</div><button type="button" class="done" aria-pressed="false" data-k="stop:{di}:{E(key)}" aria-label="Mark {E(s["label"])} done">✓</button></div>{g["place_map_links"](s)}{travel}{g["alternate_places"](s)}</li>')
     maps=''.join(mapsvg(di,d,cap,set(ns)) for cap,ns in SPLIT[di])
     nav=(f'<button type="button" class="pn" data-go="{pid-1}">← {"Book" if pid==1 else data[di-1]["name"]}</button>')+(f'<button type="button" class="pn" data-go="{pid+1}">{data[di+1]["name"]} →</button>' if di<len(data)-1 else '<span></span>')
     panels.append(f'''<section class="dpanel" role="tabpanel" id="p{pid}" aria-labelledby="t{pid}" style="--c:{col}" data-date="{DATES[di]}" hidden>
@@ -198,7 +194,7 @@ for di,(d,m) in enumerate(zip(data,META)):
 <div><h3 class="h3">The plan</h3><ol class="stops">{"".join(items)}</ol></div></div>
 <div class="extras"><div class="xcard"><h3>To do</h3>{todo_html(di)}</div><div class="xcard"><h3>What to wear</h3><p>{E(m["wear"])}</p></div></div>
 <nav class="pnav" aria-label="Day navigation">{nav}</nav></section>''')
-CSS=open('days.css').read(); JS=open('days.js').read()+'\n'+open('tiles.js').read()
+CSS=open('days.css').read()+open('map-links.css').read(); JS=open('days.js').read()+'\n'+open('tiles.js').read()
 checker='<svg class="checker" viewBox="0 0 240 8" preserveAspectRatio="none" aria-hidden="true">'+''.join(f'<rect x="{i*8}" y="{(i%2)*4}" width="8" height="4"/>' for i in range(30))+'</svg>'
 body=('<style>'+CSS+'</style><div class="trip">'
  '<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><g id="landshapes">'+''.join(f'<path d="{p}" class="land"/>' for p in paths)+'</g></defs></svg>'
