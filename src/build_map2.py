@@ -10,7 +10,11 @@ LGA_B='LaGuardia Airport Terminal B, Central Terminal Dr, Queens, NY 11371'
 NUULY='Drop off Nuuly bag at CVS (UPS Access Point)'
 DINNER='Casual dinner options'
 BILLS="Bill's Bar & Burger, 16 W 51st St, New York, NY 10019"
+APOLLO='Apollo Bagels Tribeca'
 OPTIONS={
+    APOLLO:[
+        ("Zucker's Bagels, 143 Chambers St, New York, NY 10007", 'Quick backup if Apollo is closed or the line is long.'),
+    ],
     DINNER:[
         (BILLS, 'Burgers a block from Radio City. Confirmed Jan 1 hours: 10:30am–11pm.'),
         ("Pig 'N' Whistle Public House, 58 W 48th St, New York, NY 10036", 'Cozy Irish pub about 3 min from Radio City. Check New Year’s Day hours before heading over.'),
@@ -34,10 +38,11 @@ D=[
   ('Bond 45, 221 W 46th St, New York, NY 10036', '6:30pm', 'Bond 45', '14 min walk from the hotel.'),
  ],
  [
-  (None, '', 'Grab breakfast', ''),
-  ('NYC Ferry Battery Park City Landing, Vesey St, New York, NY 10282', '', 'NYC Ferry to St. George 🗽', 'Board at Battery Park City.'),
+  ('Apollo Bagels, 121 Reade St, New York, NY 10013', '', APOLLO, ''),
+  ('Blank Street Coffee, 125 Church St, New York, NY 10007', '', 'Blank Street Coffee', 'At Murray St.'),
+  ('NYC Ferry Battery Park City Landing, Vesey St, New York, NY 10282', '', 'NYC Ferry to St. George 🗽', 'New Year’s Day holiday service: departs Battery Park City / Vesey St every 48 min (11:30am, 12:18pm, 1:06pm).'),
   ('St. George Ferry Terminal, 1 Bay St, Staten Island, NY 10301', '', 'St. George Ferry Terminal', 'Transfer to the Staten Island Ferry.'),
-  ('Whitehall Terminal (Staten Island Ferry), 4 South St, New York, NY 10004', '', 'Staten Island Ferry 🗽', 'Arrive at Whitehall Terminal.'),
+  ('Whitehall Terminal (Staten Island Ferry), 4 South St, New York, NY 10004', '', 'Staten Island Ferry 🗽', 'New Year’s Day holiday service: departs St. George for Whitehall every 30 min on the :00 and :30. Free, 25 min ride.'),
   ('New York Stock Exchange, 11 Wall St, New York, NY 10005', '', 'Wall Street walk?', ''),
   ('Canal St & Centre St, Chinatown, New York, NY 10013', '', 'Chinatown / Canal Street', 'Lunch in Chinatown: try Jin Mei Dumpling, Yi Ji Shi Mo, or Nom Wah Tea Parlor. Check New Year’s Day hours before heading over. Purse shopping along Canal Street — bring a little cash for haggling.'),
   ('Prince St & Broadway, SoHo, New York, NY 10012', '', 'SoHo shopping', 'Go straight to dinner; no hotel stop.'),
@@ -99,13 +104,20 @@ def hav(a,b):
     h=math.sin((la2-la1)/2)**2+math.cos(la1)*math.cos(la2)*math.sin((lo2-lo1)/2)**2
     return 2*6371*math.asin(math.sqrt(h))
 FERRY={('NYC Ferry to St. George 🗽','St. George Ferry Terminal'):'NYC Ferry, about 20 min',('St. George Ferry Terminal','Staten Island Ferry 🗽'):'Staten Island Ferry, about 25 min, free'}
+DAY_ORIGINS={1:MANHATTAN}
+APPLE_PLACE_IDS={
+    'Apollo Bagels, 121 Reade St, New York, NY 10013':'I29BED07F4C70E742',
+    'Blank Street Coffee, 125 Church St, New York, NY 10007':'I2880015D170DA750',
+    "Zucker's Bagels, 143 Chambers St, New York, NY 10007":'IE5539B826459A6D1',
+}
 def place_details(key):
     lat,lon=C[key]
     name,addr=key.split(', ',1)
-    apple=urlencode(dict(query=key,center=f'{lat},{lon}'),quote_via=quote)
+    place_id=APPLE_PLACE_IDS.get(key)
+    apple=f'place?place-id={place_id}' if place_id else 'search?'+urlencode(dict(query=key,center=f'{lat},{lon}'),quote_via=quote)
     google=urlencode(dict(api=1,query=key),quote_via=quote)
     return dict(lat=lat,lon=lon,place_name=name,addr=addr,
-                apple=f'https://maps.apple.com/search?{apple}',
+                apple=f'https://maps.apple.com/{apple}',
                 google=f'https://www.google.com/maps/search/?{google}')
 
 def citymapper_link(a,b):
@@ -158,7 +170,18 @@ for di,stops in enumerate(D):
             s['options']=[dict(note=option_note,**place_details(option_key)) for option_key,option_note in OPTIONS[lbl]]
         stops_data.append(s)
     seq=[s for s in stops_data if s['key'] is not None]
-    cards=[route_stop(di,seq[0])] if seq else []
+    cards=[]
+    if seq:
+        first=seq[0]
+        if di in DAY_ORIGINS:
+            origin=place_details(DAY_ORIGINS[di])
+            origin['label']=origin['place_name']
+            how=HINTS[(di,first['n'])][0]
+            citymapper=citymapper_link(origin,first)
+            first.update(how=how,citymapper=citymapper)
+            cards.append(route_stop(di,first,origin,how,citymapper))
+        else:
+            cards.append(route_stop(di,first))
     for i in range(len(seq)-1):
         a,b=seq[i],seq[i+1]; ca=(a['lat'],a['lon']); cb=(b['lat'],b['lon'])
         km=hav(ca,cb); walk=round(km*1.3/4.8*60)
