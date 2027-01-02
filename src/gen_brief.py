@@ -24,6 +24,8 @@ for day,title in zip(data,TITLES):
         if s.get('citymapper'):
             links.append(f'[Citymapper]({s["citymapper"]})')
         notes=' '.join(filter(None,[s['note'],*s['tips']]))
+        for label,url in s.get('contact_links',[]):
+            notes+=f' [{label}]({url}).'
         for o in s.get('options',[]):
             notes+=f' **{o["place_name"]}** — {o["addr"]}. {o["note"]} [Apple Maps]({o["apple"]}) · [Google Maps]({o["google"]}).'
         out.append(f'| {s["time"]} | {s["label"]} | {s["addr"]} | {" · ".join(links)} | {notes} |')

@@ -6,6 +6,7 @@ MANHATTAN='Hilton Garden Inn New York Times Square South, 326 W 37th St, New Yor
 BROOKLYN='Hampton Inn Brooklyn Downtown, 125 Flatbush Ave Ext, Brooklyn, NY 11201'
 MACYS="Macy's Herald Square, 151 W 34th St, New York, NY 10001"
 GRAND_CENTRAL='Grand Central Terminal, 89 E 42nd St, New York, NY 10017'
+LAZZARAS="Lazzara's Pizza Cafe, 221 W 38th St #2, New York, NY 10018"
 LGA_B='LaGuardia Airport Terminal B, Central Terminal Dr, Queens, NY 11371'
 NUULY='Drop off Nuuly bag at CVS (UPS Access Point)'
 DINNER='Casual dinner options'
@@ -59,7 +60,8 @@ D=[
   (GRAND_CENTRAL, '', 'Grand Central Terminal', ''),
   ('Magnolia Bakery, Grand Central Terminal Lower Dining Concourse, 89 E 42nd St, New York, NY 10017', '', 'Magnolia Bakery?', 'Optional stop for banana pudding or a cupcake inside Grand Central.'),
   ('Bryant Park Winter Village, 42nd St & 6th Ave, New York, NY 10018', '', 'Bryant Park Winter Village', 'Allow 25–40 min for the Holiday Shops and a warm drink. The shops are open through Sunday, Jan 3.'),
-  (MANHATTAN, '', 'Back to the hotel', 'Grab a quick dinner to go in between.'),
+  (LAZZARAS, '', "Lazzara's Pizza Cafe", 'Dinner. Saturday hours: noon–10pm. Call ahead to ask about a table or ordering for pickup. Dave Portnoy’s One Bite score: 9.3.'),
+  (MANHATTAN, '', 'Back to the hotel', ''),
   (None, '', 'Meet Jackson and Noell for drinks', ''),
   ("Frosty's Christmas Bar, 1604 Broadway, New York, NY 10019", '9:15pm', "Frosty's!", ''),
   ('The Carnegie Club, 156 W 56th St, New York, NY 10019', '12:30am', 'The Carnegie Club 🍷', 'After midnight, early Sunday.'),
@@ -109,6 +111,13 @@ APPLE_PLACE_IDS={
     'Apollo Bagels, 121 Reade St, New York, NY 10013':'I29BED07F4C70E742',
     'Blank Street Coffee, 125 Church St, New York, NY 10007':'I2880015D170DA750',
     "Zucker's Bagels, 143 Chambers St, New York, NY 10007":'IE5539B826459A6D1',
+    LAZZARAS:'I68B769C87BC93945',
+}
+GOOGLE_PLACE_URLS={
+    LAZZARAS:'https://www.google.com/maps/place/Lazzara%27s+Pizza+Cafe/@40.754012,-73.989521,17z/data=!3m1!4b1!4m6!3m5!1s0x89c2594fa90b2c01:0x64636a9cb208202!8m2!3d40.754012!4d-73.989521!16s%2Fg%2F1tf16sz1',
+}
+CONTACT_LINKS={
+    LAZZARAS:[('Call (212) 944-7792','tel:+12129447792'),('OpenTable','https://www.opentable.com/restaurant/profile/112417')],
 }
 def place_details(key):
     lat,lon=C[key]
@@ -118,7 +127,7 @@ def place_details(key):
     google=urlencode(dict(api=1,query=key),quote_via=quote)
     return dict(lat=lat,lon=lon,place_name=name,addr=addr,
                 apple=f'https://maps.apple.com/{apple}',
-                google=f'https://www.google.com/maps/search/?{google}')
+                google=GOOGLE_PLACE_URLS.get(key,f'https://www.google.com/maps/search/?{google}'))
 
 def citymapper_link(a,b):
     origin=f'{a["lat"]},{a["lon"]}'; destination=f'{b["lat"]},{b["lon"]}'
@@ -133,6 +142,13 @@ def place_map_links(s):
         return ''
     links=provider_link('apple','Apple Maps',s['apple'])+provider_link('google','Google Maps',s['google'])
     return f'<div class="place-actions" role="group" aria-label="Open in maps"><span class="action-label">Open in maps</span><div class="provider-links">{links}</div></div>'
+
+def contact_actions(s):
+    links=s.get('contact_links')
+    if not links:
+        return ''
+    actions=''.join(provider_link('contact',label,url) for label,url in links)
+    return f'<div class="place-actions" role="group" aria-label="Call or book"><span class="action-label">Call or book</span><div class="provider-links">{actions}</div></div>'
 
 def travel_actions(hint, citymapper):
     if not hint:
@@ -158,7 +174,7 @@ def route_stop(di, s, previous=None, how='', citymapper=None):
             f'<h3 class="route-name">{html.escape(s["label"])}</h3><div class="place-address">{html.escape(s["addr"])}</div>'
             + (f'<p class="route-note">{html.escape(s["note"])}</p>' if s['note'] else '')
             + (f'<ul class="route-tips">{tips}</ul>' if tips else '')
-            + place_map_links(s)+travel_actions(hint,citymapper)+alternate_places(s)+'</li>')
+            + contact_actions(s)+place_map_links(s)+travel_actions(hint,citymapper)+alternate_places(s)+'</li>')
 data=[];VB=[];svg_days=[];sections=[];pad=45
 for di,stops in enumerate(D):
     col=COL[di]; stops_data=[]
@@ -166,6 +182,8 @@ for di,stops in enumerate(D):
         s=dict(n=i+1,key=k,time=t,label=lbl,note=note,addr='',tips=HINTS.get((di,i+1),(None,[]))[1])
         if k is not None:
             s.update(place_details(k))
+        if k in CONTACT_LINKS:
+            s['contact_links']=CONTACT_LINKS[k]
         if lbl in OPTIONS:
             s['options']=[dict(note=option_note,**place_details(option_key)) for option_key,option_note in OPTIONS[lbl]]
         stops_data.append(s)

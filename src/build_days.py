@@ -14,7 +14,7 @@ META=[
       wear='Warm layers and a hat for the ferry decks, which get windy. Dressy casual for the Rockettes.',
       sticker='Happy birthday!'),
  dict(eyebrow='The big day out',long='Saturday, January 2',hotel='Hilton Garden Inn Times Square South',art='mid',
-      lead="Skate at Rockefeller, visit the 9/11 Museum, then have lunch at GOF. After SUMMIT, visit Grand Central and Bryant Park Winter Village, then head to the hotel before Frosty's. Head back after the Carnegie Club.",
+      lead="Skate at Rockefeller, visit the 9/11 Museum, then have lunch at GOF. After SUMMIT, visit Grand Central and Bryant Park Winter Village, then stop at Lazzara's Pizza Cafe for dinner on the way to the hotel before Frosty's. Head back after the Carnegie Club.",
       wear="Pants or tights for Summit's mirrored floors (no short skirts, no stilettos). Business casual for the Carnegie Club (check its dress code).",
       sticker='Skate · Sunset · Drinks'),
  dict(eyebrow='Brooklyn',long='Sunday, January 3',hotel='Hampton Inn Brooklyn Downtown',art='bk',
@@ -183,7 +183,7 @@ for di,(d,m) in enumerate(zip(data,META)):
         addr=f'<div class="place-address">{E(s["addr"])}</div>' if s['addr'] else ''
         key=s['label'] if s['label'] not in seen else f'{s["label"]}:{s["n"]}'
         seen.add(s['label'])
-        items.append(f'<li class="stop" data-n="{s["n"]}" data-min="{s["min"]}" data-name="{E(s["label"])}" data-time="{E(s["time"])}"><div class="row"><span class="num">{s["n"]}</span><div class="body">{when}<div class="name">{E(s["label"])}</div>{addr}{f"<div class=note>{E(note)}</div>" if note else ""}{f"<ul class=tips>{tip}</ul>" if tip else ""}</div><button type="button" class="done" aria-pressed="false" data-k="stop:{di}:{E(key)}" aria-label="Mark {E(s["label"])} done">✓</button></div>{g["place_map_links"](s)}{travel}{g["alternate_places"](s)}</li>')
+        items.append(f'<li class="stop" data-n="{s["n"]}" data-min="{s["min"]}" data-name="{E(s["label"])}" data-time="{E(s["time"])}"><div class="row"><span class="num">{s["n"]}</span><div class="body">{when}<div class="name">{E(s["label"])}</div>{addr}{f"<div class=note>{E(note)}</div>" if note else ""}{f"<ul class=tips>{tip}</ul>" if tip else ""}</div><button type="button" class="done" aria-pressed="false" data-k="stop:{di}:{E(key)}" aria-label="Mark {E(s["label"])} done">✓</button></div>{g["contact_actions"](s)}{g["place_map_links"](s)}{travel}{g["alternate_places"](s)}</li>')
     maps=''.join(mapsvg(di,d,cap,set(ns)) for cap,ns in SPLIT[di])
     nav=(f'<button type="button" class="pn" data-go="{pid-1}">← {"Book" if pid==1 else data[di-1]["name"]}</button>')+(f'<button type="button" class="pn" data-go="{pid+1}">{data[di+1]["name"]} →</button>' if di<len(data)-1 else '<span></span>')
     panels.append(f'''<section class="dpanel" role="tabpanel" id="p{pid}" aria-labelledby="t{pid}" style="--c:{col}" data-date="{DATES[di]}" hidden>

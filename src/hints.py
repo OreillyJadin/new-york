@@ -24,9 +24,8 @@ H={
  (2, 3):('E from 5 Av/53 St downtown to World Trade Center, then walk ~3 min. Or take an Uber.', []),
  (2, 7):('Same place (Lower Level Dining Concourse)', []),
  (2, 8):('Walk west along 42nd St from Grand Central to Bryant Park, about 6 min.', []),
- (2, 9):('Walk about 15 min from Bryant Park to the Hilton, or take a short taxi or Uber.', []),
- (2, 11):('From the hotel: walk ~18 min, or take C/E from 34 St–Penn Station uptown to 50 St, then walk ~4 min.', []),
- (2, 13):('Late night: a taxi or Uber (~10 min) is easiest. Or take E from 7 Av downtown to 34 St–Penn Station, then walk ~5 min.', []),
+ (2, 12):('From the hotel: walk ~18 min, or take C/E from 34 St–Penn Station uptown to 50 St, then walk ~4 min.', []),
+ (2, 14):('Late night: a taxi or Uber (~10 min) is easiest. Or take E from 7 Av downtown to 34 St–Penn Station, then walk ~5 min.', []),
  (3, 2):('E from 34 St–Penn Station uptown to 5 Av/53 St, then walk ~3 min. Or take a taxi or Uber (~10–15 min).',
           ['Aim to arrive before the 8:00am Mass.']),
  (3, 3):('Walk about 2 min from St. Patrick’s across Madison Ave.', []),
@@ -58,6 +57,7 @@ SHORT={
  'SUMMIT One Vanderbilt': 'SUMMIT',
  'Grand Central Terminal': 'Grand Central',
  'Bryant Park Winter Village': 'Winter Village',
+ "Lazzara's Pizza Cafe": "Lazzara's",
  'Lotte New York Palace courtyard tree': 'Palace tree',
  'The Carnegie Club 🍷': 'Carnegie Club',
  'Back to the hotel': 'Hotel',
@@ -72,7 +72,7 @@ SHORT={
 SPLIT={
  0:[('Midtown and Fifth Avenue', range(2, 13))],
  1:[('Tribeca breakfast and coffee', [1, 2]), ('Ferries, Chinatown and SoHo', range(3, 9)), ('Dinner, the Rockettes and Saks', [9, 10, 11])],
- 2:[('Midtown', [1, 2, 5, 6, 7, 8, 9, 11, 12, 13]), ('Lower Manhattan', [3])],
+ 2:[('Midtown', [1, 2, 5, 6, 7, 8, 9, 10, 12, 13, 14]), ('Lower Manhattan', [3])],
  3:[('Midtown morning', range(1, 6)), ('Hilton to Brooklyn and Lower Manhattan', range(5, 13))],
  4:[('Brooklyn to LaGuardia', range(1, 4))],
 }
