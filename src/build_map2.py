@@ -6,6 +6,7 @@ MANHATTAN='Hilton Garden Inn New York Times Square South, 326 W 37th St, New Yor
 BROOKLYN='Hampton Inn Brooklyn Downtown, 125 Flatbush Ave Ext, Brooklyn, NY 11201'
 MACYS="Macy's Herald Square, 151 W 34th St, New York, NY 10001"
 GRAND_CENTRAL='Grand Central Terminal, 89 E 42nd St, New York, NY 10017'
+GOLDEN_HOF='Golden HOF - Korean Bar & Grill, 16 W 48th St, New York, NY 10036'
 LAZZARAS="Lazzara's Pizza Cafe, 221 W 38th St #2, New York, NY 10018"
 LGA_B='LaGuardia Airport Terminal B, Central Terminal Dr, Queens, NY 11371'
 NUULY='Drop off Nuuly bag at CVS (UPS Access Point)'
@@ -55,7 +56,7 @@ D=[
   ('Liberty Bagels, 260 W 35th St, New York, NY 10001', '', 'Liberty Bagels', ''),
   ('The Rink at Rockefeller Center, W 49th St between Fifth and Sixth Aves, New York, NY 10020', '9:00am', 'Rockefeller Rink', 'Booked.'),
   ('National 9/11 Memorial & Museum, 180 Greenwich St, New York, NY 10007', '11:00am', '9/11 Memorial & Museum', 'Booked.'),
-  (None, '1:30pm', 'GOF 🥞🥞', 'Reservation.'),
+  (GOLDEN_HOF, '1:30pm', 'GOF 🥞🥞', 'Reservation at Golden HOF - Korean Bar & Grill, Golden Diner’s sister restaurant known for honey butter pancakes.'),
   ('SUMMIT One Vanderbilt, 45 E 42nd St, New York, NY 10017', '4:00pm', 'SUMMIT One Vanderbilt', 'Booked for sunset.'),
   (GRAND_CENTRAL, '', 'Grand Central Terminal', ''),
   ('Magnolia Bakery, Grand Central Terminal Lower Dining Concourse, 89 E 42nd St, New York, NY 10017', '', 'Magnolia Bakery?', 'Optional stop for banana pudding or a cupcake inside Grand Central.'),
@@ -111,6 +112,7 @@ APPLE_PLACE_IDS={
     'Apollo Bagels, 121 Reade St, New York, NY 10013':'I29BED07F4C70E742',
     'Blank Street Coffee, 125 Church St, New York, NY 10007':'I2880015D170DA750',
     "Zucker's Bagels, 143 Chambers St, New York, NY 10007":'IE5539B826459A6D1',
+    GOLDEN_HOF:'IBC742916EFD24D41',
     LAZZARAS:'I68B769C87BC93945',
     "Angelo's Coal Oven Pizzeria, 117 W 57th St, New York, NY 10019":'IF5FF3DC5F6A00288',
     "John's of Bleecker Street, 278 Bleecker St, New York, NY 10014":'I1550B713C90A7EF2',
@@ -119,6 +121,7 @@ APPLE_PLACE_IDS={
     'Lucali, 575 Henry St, Brooklyn, NY 11231':'I489A4573AE22CBCA',
 }
 GOOGLE_PLACE_URLS={
+    GOLDEN_HOF:'https://www.google.com/maps/search/?api=1&query=Golden+HOF+-+Korean+Bar+%26+Grill%2C+16+W+48th+St%2C+New+York%2C+NY+10036&query_place_id=ChIJc6vecABZwokRBHqMFj4UsbY',
     LAZZARAS:'https://www.google.com/maps/place/Lazzara%27s+Pizza+Cafe/@40.754012,-73.989521,17z/data=!3m1!4b1!4m6!3m5!1s0x89c2594fa90b2c01:0x64636a9cb208202!8m2!3d40.754012!4d-73.989521!16s%2Fg%2F1tf16sz1',
 }
 TIKTOK_LINKS={
@@ -166,7 +169,10 @@ def place_details(key):
     lat,lon=C[key]
     name,addr=key.split(', ',1)
     place_id=APPLE_PLACE_IDS.get(key)
-    apple=f'place?place-id={place_id}' if place_id else '?'+urlencode(dict(ll=f'{lat},{lon}',q=name),quote_via=quote)
+    apple_params=dict(ll=f'{lat},{lon}',q=name)
+    if key==GOLDEN_HOF:
+        apple_params['place-id']=place_id
+    apple=f'place?place-id={place_id}' if place_id and key!=GOLDEN_HOF else '?'+urlencode(apple_params,quote_via=quote)
     google=urlencode(dict(api=1,query=key),quote_via=quote)
     return dict(lat=lat,lon=lon,place_name=name,addr=addr,
                 apple=f'https://maps.apple.com/{apple}',

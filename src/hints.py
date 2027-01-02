@@ -22,6 +22,7 @@ H={
  (1, 11):('About 2 min walk east from Radio City toward Fifth Avenue.', []),
  (2, 2):(None, ['Check in at 8:40am for the 9:00am session.']),
  (2, 3):('E from 5 Av/53 St downtown to World Trade Center, then walk ~3 min. Or take an Uber.', []),
+ (2, 4):('E from World Trade Center uptown to 5 Av/53 St, then walk to W 48th St.', []),
  (2, 7):('Same place (Lower Level Dining Concourse)', []),
  (2, 8):('Walk west along 42nd St from Grand Central to Bryant Park, about 6 min.', []),
  (2, 12):('From the hotel: walk ~18 min, or take C/E from 34 St–Penn Station uptown to 50 St, then walk ~4 min.', []),
@@ -54,6 +55,7 @@ SHORT={
  'Rockettes at Radio City': 'Rockettes',
  'Saks Fifth Avenue Holiday Light Show': 'Saks Light Show',
  '9/11 Memorial & Museum': '9/11 Museum',
+ 'GOF 🥞🥞': 'Golden HOF',
  'SUMMIT One Vanderbilt': 'SUMMIT',
  'Grand Central Terminal': 'Grand Central',
  'Bryant Park Winter Village': 'Winter Village',
@@ -72,7 +74,7 @@ SHORT={
 SPLIT={
  0:[('Midtown and Fifth Avenue', range(2, 13))],
  1:[('Tribeca breakfast and coffee', [1, 2]), ('Ferries, Chinatown and SoHo', range(3, 9)), ('Dinner, the Rockettes and Saks', [9, 10, 11])],
- 2:[('Midtown', [1, 2, 5, 6, 7, 8, 9, 10, 12, 13, 14]), ('Lower Manhattan', [3])],
+ 2:[('Midtown', [1, 2, 4, 5, 6, 7, 8, 9, 10, 12, 13, 14]), ('Lower Manhattan', [3])],
  3:[('Midtown morning', range(1, 6)), ('Hilton to Brooklyn and Lower Manhattan', range(5, 13))],
  4:[('Brooklyn to LaGuardia', range(1, 4))],
 }

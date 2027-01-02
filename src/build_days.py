@@ -14,7 +14,7 @@ META=[
       wear='Warm layers and a hat for the ferry decks, which get windy. Dressy casual for the Rockettes.',
       sticker='Happy birthday!'),
  dict(eyebrow='The big day out',long='Saturday, January 2',hotel='Hilton Garden Inn Times Square South',art='mid',
-      lead="Skate at Rockefeller, visit the 9/11 Museum, then have lunch at GOF. After SUMMIT, visit Grand Central and Bryant Park Winter Village, then stop at Lazzara's Pizza Cafe for dinner on the way to the hotel before Frosty's. Head back after the Carnegie Club.",
+      lead="Skate at Rockefeller, visit the 9/11 Museum, then have lunch at Golden HOF. After SUMMIT, visit Grand Central and Bryant Park Winter Village, then stop at Lazzara's Pizza Cafe for dinner on the way to the hotel before Frosty's. Head back after the Carnegie Club.",
       wear="Pants or tights for Summit's mirrored floors (no short skirts, no stilettos). Business casual for the Carnegie Club (check its dress code).",
       sticker='Skate · Sunset · Drinks'),
  dict(eyebrow='Brooklyn',long='Sunday, January 3',hotel='Hampton Inn Brooklyn Downtown',art='bk',
