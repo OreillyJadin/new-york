@@ -183,9 +183,9 @@ for di,(d,m) in enumerate(zip(data,META)):
         addr=f'<div class="place-address">{E(s["addr"])}</div>' if s['addr'] else ''
         key=s['label'] if s['label'] not in seen else f'{s["label"]}:{s["n"]}'
         seen.add(s['label'])
-        items.append(f'<li class="stop" data-n="{s["n"]}" data-min="{s["min"]}" data-name="{E(s["label"])}" data-time="{E(s["time"])}"><div class="row"><span class="num">{s["n"]}</span><div class="body">{when}<div class="name">{E(s["label"])}</div>{addr}{f"<div class=note>{E(note)}</div>" if note else ""}{f"<ul class=tips>{tip}</ul>" if tip else ""}</div><button type="button" class="done" aria-pressed="false" data-k="stop:{di}:{E(key)}" aria-label="Mark {E(s["label"])} done">✓</button></div>{g["contact_actions"](s)}{g["place_map_links"](s)}{travel}{g["alternate_places"](s)}</li>')
+        items.append(f'<li class="stop" data-n="{s["n"]}" data-min="{s["min"]}" data-name="{E(s["label"])}" data-time="{E(s["time"])}"><div class="row"><span class="num">{s["n"]}</span><div class="body">{when}<div class="name">{E(s["label"])}</div>{addr}{f"<div class=note>{E(note)}</div>" if note else ""}{f"<ul class=tips>{tip}</ul>" if tip else ""}</div><button type="button" class="done" aria-pressed="false" data-k="stop:{di}:{E(key)}" aria-label="Mark {E(s["label"])} done">✓</button></div>{g["tiktok_actions"](s)}{g["contact_actions"](s)}{g["place_map_links"](s)}{travel}{g["alternate_places"](s)}</li>')
     maps=''.join(mapsvg(di,d,cap,set(ns)) for cap,ns in SPLIT[di])
-    nav=(f'<button type="button" class="pn" data-go="{pid-1}">← {"Book" if pid==1 else data[di-1]["name"]}</button>')+(f'<button type="button" class="pn" data-go="{pid+1}">{data[di+1]["name"]} →</button>' if di<len(data)-1 else '<span></span>')
+    nav=(f'<button type="button" class="pn" data-go="{pid-1}">← {"Book" if pid==1 else data[di-1]["name"]}</button>')+(f'<button type="button" class="pn" data-go="{pid+1}">{data[di+1]["name"]} →</button>' if di<len(data)-1 else f'<button type="button" class="pn" data-go="{pid+1}">Portnoy Pizza →</button>')
     panels.append(f'''<section class="dpanel" role="tabpanel" id="p{pid}" aria-labelledby="t{pid}" style="--c:{col}" data-date="{DATES[di]}" hidden>
 <div class="post">{ART[m["art"]]()}<div class="stamp">Day {di+1} · {E(m["eyebrow"])}</div><h2 class="dtitle">{E(m["long"])}</h2><p class="dsub">{E(TITLES[di])}</p><span class="sticker">{E(m["sticker"])}</span><p class="lead">{E(m["lead"])}</p>
 <dl class="facts"><div><dt>Stops</dt><dd>{len(d["stops"])}</dd></div><div><dt>Sleep</dt><dd>{E(m["hotel"])}</dd></div></dl></div>
@@ -194,6 +194,33 @@ for di,(d,m) in enumerate(zip(data,META)):
 <div><h3 class="h3">The plan</h3><ol class="stops">{"".join(items)}</ol></div></div>
 <div class="extras"><div class="xcard"><h3>To do</h3>{todo_html(di)}</div><div class="xcard"><h3>What to wear</h3><p>{E(m["wear"])}</p></div></div>
 <nav class="pnav" aria-label="Day navigation">{nav}</nav></section>''')
+# --- portnoy pizza section ---
+pizza_stops=g['pizza_stops']
+pizza_col='#b91c1c'
+pizza_pid=len(data)+1
+tabs.append(f'<button type="button" role="tab" id="t{pizza_pid}" aria-controls="p{pizza_pid}" aria-selected="false" tabindex="-1" style="--c:{pizza_col}"><span class="tday">Pizza</span><span class="tdate">Portnoy</span></button>')
+pizza_items=[]
+for s in pizza_stops:
+    travel=g['travel_actions'](bullets(s.get('how','')),s.get('citymapper'))
+    addr=f'<div class="place-address">{E(s["addr"])}</div>' if s['addr'] else ''
+    pizza_items.append(
+        f'<li class="stop" data-n="{s["n"]}" data-min="" data-name="{E(s["label"])}" data-time="">'
+        f'<div class="row"><span class="num">{s["n"]}</span><div class="body">'
+        f'<div class="time">{E(s["time"])}</div>'
+        f'<div class="name">{E(s["label"])}<span class="pizza-score">{E(s["score"])}</span></div>'
+        f'{addr}<div class="note">{E(s["note"])}</div></div>'
+        f'<button type="button" class="done" aria-pressed="false" data-k="pizza:{E(s["label"])}" aria-label="Mark {E(s["label"])} tried">✓</button></div>'
+        f'{g["tiktok_actions"](s)}{g["contact_actions"](s)}{g["place_map_links"](s)}{travel}</li>'
+    )
+COL.append(pizza_col)
+pizza_map_data=dict(name='Portnoy Pizza',color=pizza_col,stops=[dict(s,time=f'{s["score"]}') for s in pizza_stops])
+pizza_map=mapsvg(len(COL)-1,pizza_map_data,'Manhattan & Brooklyn Portnoy picks',set(s['n'] for s in pizza_stops))
+panels.append(f'''<section class="dpanel" role="tabpanel" id="p{pizza_pid}" aria-labelledby="t{pizza_pid}" style="--c:{pizza_col}" hidden>
+<div class="post">{skyline()}<div class="stamp">One Bite · Dave Portnoy</div><h2 class="dtitle">Portnoy Pizza Picks</h2><p class="dsub">9.2–9.3 scores near the Sat–Sun itinerary or one subway ride away</p><span class="sticker">One bite, everybody knows the rules</span><p class="lead">Every spot below is near your Saturday Midtown or Sunday Brooklyn/FiDi plans (or a single subway ride away), with Dave Portnoy’s individual TikTok review and a 1-tap Apple Maps place link. Check off the ones you try.</p>
+<dl class="facts"><div><dt>Spots</dt><dd>{len(pizza_stops)}</dd></div><div><dt>Scores</dt><dd>9.2–9.3</dd></div></dl></div>
+<div class="dgrid"><div class="maps">{pizza_map}<p class="mapnote">Tap a number to jump to that spot. Check hours before heading out (Luigi’s and Lazzara’s are closed Sunday).</p></div>
+<div><h3 class="h3">The spots</h3><ol class="stops">{"".join(pizza_items)}</ol></div></div>
+<nav class="pnav" aria-label="Section navigation"><button type="button" class="pn" data-go="{pizza_pid-1}">← {data[-1]["name"]}</button><span></span></nav></section>''')
 CSS=open('days.css').read()+open('map-links.css').read(); JS=open('days.js').read()+'\n'+open('tiles.js').read()
 checker='<svg class="checker" viewBox="0 0 240 8" preserveAspectRatio="none" aria-hidden="true">'+''.join(f'<rect x="{i*8}" y="{(i%2)*4}" width="8" height="4"/>' for i in range(30))+'</svg>'
 body=('<style>'+CSS+'</style><div class="trip">'

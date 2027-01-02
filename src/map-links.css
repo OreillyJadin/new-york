@@ -4,9 +4,11 @@
 .provider-links{display:flex;flex-wrap:wrap;gap:8px}
 .provider-link{display:inline-flex;align-items:center;gap:7px;box-sizing:border-box;min-height:44px;padding:6px 11px;border:1px solid var(--place-line);border-radius:999px;background:var(--place-card);color:inherit;font-size:13px;font-weight:700;line-height:1.25;text-decoration:none}
 .provider-link::before{content:"";width:8px;height:8px;flex:none;border-radius:50%;background:var(--provider)}
-.provider-link.apple{--provider:#818cf8}
+.provider-link.apple{--provider:#2563eb;border-color:rgba(37,99,235,.45)}
 .provider-link.google{--provider:#16a34a}
 .provider-link.citymapper{--provider:#0d9488}
+.provider-link.tiktok{--provider:#fe2c55;border-color:rgba(254,44,85,.4)}
+.pizza-score{display:inline-flex;align-items:center;padding:2px 8px;border-radius:999px;background:#b91c1c;color:#fff;font-size:12px;font-weight:800;letter-spacing:.02em;vertical-align:middle;margin-left:6px}
 .provider-link:hover,.provider-link:focus-visible{border-color:var(--provider);text-decoration:underline}
 .alternate-heading{margin:0 0 8px}
 .alternate-list{display:grid;gap:8px;list-style:none;margin:0;padding:0}

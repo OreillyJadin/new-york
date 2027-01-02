@@ -112,18 +112,61 @@ APPLE_PLACE_IDS={
     'Blank Street Coffee, 125 Church St, New York, NY 10007':'I2880015D170DA750',
     "Zucker's Bagels, 143 Chambers St, New York, NY 10007":'IE5539B826459A6D1',
     LAZZARAS:'I68B769C87BC93945',
+    "Angelo's Coal Oven Pizzeria, 117 W 57th St, New York, NY 10019":'IF5FF3DC5F6A00288',
+    "John's of Bleecker Street, 278 Bleecker St, New York, NY 10014":'I1550B713C90A7EF2',
+    'Ceres, 164 Mott St, New York, NY 10013':'I3ED5ECA0C7AF3EB2',
+    "Luigi's Pizza, 686 5th Ave, Brooklyn, NY 11215":'I2482E3D228650754',
+    'Lucali, 575 Henry St, Brooklyn, NY 11231':'I489A4573AE22CBCA',
 }
 GOOGLE_PLACE_URLS={
     LAZZARAS:'https://www.google.com/maps/place/Lazzara%27s+Pizza+Cafe/@40.754012,-73.989521,17z/data=!3m1!4b1!4m6!3m5!1s0x89c2594fa90b2c01:0x64636a9cb208202!8m2!3d40.754012!4d-73.989521!16s%2Fg%2F1tf16sz1',
 }
+TIKTOK_LINKS={
+    LAZZARAS:'https://www.tiktok.com/@one_bite_pizza_reviews/video/7445072904062045470',
+    "Angelo's Coal Oven Pizzeria, 117 W 57th St, New York, NY 10019":'https://www.tiktok.com/@one_bite_pizza_reviews/video/7631372485375610143',
+    "John's of Bleecker Street, 278 Bleecker St, New York, NY 10014":'https://www.tiktok.com/@one_bite_pizza_reviews/video/7631671830352268575',
+    'Ceres, 164 Mott St, New York, NY 10013':'https://www.tiktok.com/@stoolpresidente/video/7504075128779705646',
+    'Lucali, 575 Henry St, Brooklyn, NY 11231':'https://www.tiktok.com/@stoolpresidente/video/7694782859885808910',
+    "Luigi's Pizza, 686 5th Ave, Brooklyn, NY 11215":'https://www.tiktok.com/@portnoy.pizza.passion/video/7320428033637240106',
+}
 CONTACT_LINKS={
     LAZZARAS:[('Call (212) 944-7792','tel:+12129447792'),('OpenTable','https://www.opentable.com/restaurant/profile/112417')],
+    "Angelo's Coal Oven Pizzeria, 117 W 57th St, New York, NY 10019":[('Call (212) 333-4333','tel:+12123334333')],
+    "John's of Bleecker Street, 278 Bleecker St, New York, NY 10014":[('Call (212) 243-1680','tel:+12122431680')],
+    'Lucali, 575 Henry St, Brooklyn, NY 11231':[('Call (718) 858-4086','tel:+17188584086')],
+    "Luigi's Pizza, 686 5th Ave, Brooklyn, NY 11215":[('Call (718) 499-3857','tel:+17184993857')],
 }
+PORTNOY_SPOTS=[
+    dict(key=LAZZARAS,label="Lazzara's Pizza Cafe",score='9.3',area='Midtown · Sat Jan 2 dinner',
+         note="Already on Saturday's dinner plan — square Sicilian pies in a cozy 2nd-floor spot. Sat noon–10pm (closed Sun).",
+         from_key=MANHATTAN,from_label='Hilton Garden Inn',
+         how='About 4 min walk from the Hilton (or 8 min walk from Bryant Park Winter Village).'),
+    dict(key="Angelo's Coal Oven Pizzeria, 117 W 57th St, New York, NY 10019",label="Angelo's Coal Oven Pizzeria",score='9.3',area='Midtown · Near Carnegie Club & Rockefeller',
+         note='Crispy coal-oven thin-crust pies right near Saturday evening stops. Sat 11:30am–11pm, Sun 11:30am–10pm.',
+         from_key=MANHATTAN,from_label='Hilton Garden Inn',
+         how='2 min walk from The Carnegie Club, 8–10 min walk from Rockefeller Center / Central Park, or 18 min walk from the Hilton.'),
+    dict(key="John's of Bleecker Street, 278 Bleecker St, New York, NY 10014",label="John's of Bleecker Street",score='9.3',area='West Village · 10 min subway from Hilton',
+         note='Iconic 1929 coal-fired brick-oven spot. Whole pies only (no slices). Sat 11:30am–11pm, Sun 11:30am–10pm.',
+         from_key=MANHATTAN,from_label='Hilton Garden Inn',
+         how='A/C/E train from 34 St–Penn Station to W 4 St–Wash Sq (~10 min, then 5 min walk), or 1 train to Christopher St. Also direct A/C from Downtown Brooklyn.'),
+    dict(key='Ceres, 164 Mott St, New York, NY 10013',label='Ceres',score='9.2',area='Nolita · Easy subway from Midtown or DUMBO',
+         note='Ultra-crisp, thin-crust pies — go earlier in the day since lines build and they can sell out. Sat 11am–9:30pm, Sun 11am–9pm.',
+         from_key=MANHATTAN,from_label='Hilton Garden Inn',
+         how='B/D/F/M train from Bryant Park or Rockefeller to Broadway–Lafayette or Grand St (~12 min), or direct F train from York St (DUMBO) / Jay St–MetroTech.'),
+    dict(key='Lucali, 575 Henry St, Brooklyn, NY 11231',label='Lucali',score='9.3',area='Carroll Gardens · 10 min from Hampton Inn',
+         note='Legendary thin-crust pies and calzones. Cash only, BYOB, no online reservations — line up in person around 3:30–4pm for the evening waitlist. Sat 5–11pm, Sun 5–10pm.',
+         from_key=BROOKLYN,from_label='Hampton Inn Brooklyn Downtown',
+         how='About 10 min Uber from Hampton Inn Brooklyn Downtown, or F train from Jay St–MetroTech to Carroll St (~15 min).'),
+    dict(key="Luigi's Pizza, 686 5th Ave, Brooklyn, NY 11215",label="Luigi's Pizza",score='9.3',area='Park Slope · Saturday only (closed Sun)',
+         note='Classic 1973 NY slice shop, fast walk-in with no reservation needed. Open Sat 11am–9:30pm — closed Sunday.',
+         from_key=BROOKLYN,from_label='Hampton Inn Brooklyn Downtown',
+         how='R train from Jay St–MetroTech or DeKalb Ave to Prospect Ave (~15 min), or R train from 34 St–Herald Sq (~30 min). Saturday only.'),
+]
 def place_details(key):
     lat,lon=C[key]
     name,addr=key.split(', ',1)
     place_id=APPLE_PLACE_IDS.get(key)
-    apple=f'place?place-id={place_id}' if place_id else 'search?'+urlencode(dict(query=key,center=f'{lat},{lon}'),quote_via=quote)
+    apple=f'place?place-id={place_id}' if place_id else '?'+urlencode(dict(ll=f'{lat},{lon}',q=name),quote_via=quote)
     google=urlencode(dict(api=1,query=key),quote_via=quote)
     return dict(lat=lat,lon=lon,place_name=name,addr=addr,
                 apple=f'https://maps.apple.com/{apple}',
@@ -142,6 +185,12 @@ def place_map_links(s):
         return ''
     links=provider_link('apple','Apple Maps',s['apple'])+provider_link('google','Google Maps',s['google'])
     return f'<div class="place-actions" role="group" aria-label="Open in maps"><span class="action-label">Open in maps</span><div class="provider-links">{links}</div></div>'
+
+def tiktok_actions(s):
+    url=s.get('tiktok')
+    if not url:
+        return ''
+    return f'<div class="place-actions" role="group" aria-label="Portnoy TikTok review"><span class="action-label">Portnoy review</span><div class="provider-links">{provider_link("tiktok","Watch on TikTok",url)}</div></div>'
 
 def contact_actions(s):
     links=s.get('contact_links')
@@ -174,7 +223,7 @@ def route_stop(di, s, previous=None, how='', citymapper=None):
             f'<h3 class="route-name">{html.escape(s["label"])}</h3><div class="place-address">{html.escape(s["addr"])}</div>'
             + (f'<p class="route-note">{html.escape(s["note"])}</p>' if s['note'] else '')
             + (f'<ul class="route-tips">{tips}</ul>' if tips else '')
-            + contact_actions(s)+place_map_links(s)+travel_actions(hint,citymapper)+alternate_places(s)+'</li>')
+            + tiktok_actions(s)+contact_actions(s)+place_map_links(s)+travel_actions(hint,citymapper)+alternate_places(s)+'</li>')
 data=[];VB=[];svg_days=[];sections=[];pad=45
 for di,stops in enumerate(D):
     col=COL[di]; stops_data=[]
@@ -184,6 +233,8 @@ for di,stops in enumerate(D):
             s.update(place_details(k))
         if k in CONTACT_LINKS:
             s['contact_links']=CONTACT_LINKS[k]
+        if k in TIKTOK_LINKS:
+            s['tiktok']=TIKTOK_LINKS[k]
         if lbl in OPTIONS:
             s['options']=[dict(note=option_note,**place_details(option_key)) for option_key,option_note in OPTIONS[lbl]]
         stops_data.append(s)
@@ -227,6 +278,27 @@ for di,stops in enumerate(D):
     data.append(dict(name=NAMES[di],color=col,stops=stops_data))
     sections.append(f'''<section class="a-section" id="day-{di}"><h2 class="a-section__title"><span style="display:inline-block;width:12px;height:12px;border-radius:50%;background:{col};margin-right:8px"></span>{NAMES[di]} · {TITLES[di]}</h2>
 <ol class="route-stops" aria-label="{NAMES[di]} mapped stops">{"".join(cards)}</ol></section>''')
+pizza_stops=[]
+pizza_cards=[]
+for pi,sp in enumerate(PORTNOY_SPOTS,1):
+    s=dict(n=pi,key=sp['key'],time=sp['area'],label=sp['label'],score=sp['score'],note=sp['note'],tips=[],how=sp['how'])
+    s.update(place_details(sp['key']))
+    s['tiktok']=TIKTOK_LINKS[sp['key']]
+    if sp['key'] in CONTACT_LINKS:
+        s['contact_links']=CONTACT_LINKS[sp['key']]
+    origin=place_details(sp['from_key']); origin['label']=sp['from_label']
+    s['citymapper']=citymapper_link(origin,s)
+    pizza_stops.append(s)
+    pizza_cards.append(
+        f'<li class="route-stop" id="pizza-{pi}"><div class="route-meta">#{pi} · {html.escape(sp["area"])}</div>'
+        f'<h3 class="route-name">{html.escape(sp["label"])}<span class="pizza-score">{html.escape(sp["score"])}</span></h3>'
+        f'<div class="place-address">{html.escape(s["addr"])}</div>'
+        f'<p class="route-note">{html.escape(sp["note"])}</p>'
+        + tiktok_actions(s)+contact_actions(s)+place_map_links(s)+travel_actions(f'From {html.escape(sp["from_label"])}: {html.escape(sp["how"])}',s['citymapper'])+'</li>'
+    )
+sections.append(f'''<section class="a-section" id="portnoy-pizza"><h2 class="a-section__title"><span style="display:inline-block;width:12px;height:12px;border-radius:50%;background:#b91c1c;margin-right:8px"></span>Portnoy Pizza Picks · One Bite 9.2–9.3</h2>
+<p class="a-prose">Dave Portnoy’s highest-rated NYC spots near the remaining Saturday–Sunday itinerary or an easy subway ride away, each with an individual TikTok review and 1-tap Apple Maps place link.</p>
+<ol class="route-stops" aria-label="Portnoy Pizza Picks">{"".join(pizza_cards)}</ol></section>''')
 xs,ys=zip(*(xy(s['lat'],s['lon']) for day in data for s in day['stops'] if s['key'] is not None))
 x0=min(xs)-pad;y0=min(ys)-pad;x1=max(xs)+pad;y1=max(ys)+pad
 side=max(x1-x0,(y1-y0)*1.2);x0-=(side-(x1-x0))/2;hh=side/1.2;y0-=(hh-(y1-y0))/2
